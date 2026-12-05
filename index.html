@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Lion Burger | Hamburguesas a la brasa en Guadalajara · Reserva y pide para recoger</title>
+<title>The Lion Burger | Hamburguesas a la brasa · Elige tu local, mira su carta y reserva</title>
 <meta name="description" content="The Lion Burger: hamburguesas de carne madurada a la brasa. Cuatro locales, carta completa, reserva de mesa en un minuto y pedidos para recoger.">
 <meta name="theme-color" content="#0E0B08">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23F5B301'/%3E%3Ccircle cx='24' cy='25' r='10' fill='%230E0B08'/%3E%3C/svg%3E">
@@ -742,6 +742,217 @@ dialog{margin:auto}
 .linea-p .mini,.sugerencias .mini{overflow:hidden}
 .vuela{border-radius:50%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .prod .ver-foto{display:grid;place-items:center}
+
+/* =================== v4: elegir local, novedades, combos, carta por partes, food truck, redes =================== */
+/* fondos limpios: fuera el grano; profundidad con luz y piezas 3D */
+.claro,.capa,.oscuro:not(.reservas){background-image:none}
+.capa{background:linear-gradient(180deg,#F7F0E2,#F2E8D6)}
+.oscuro:not(.reservas){background:radial-gradient(120% 80% at 85% 0%,#2A1D10 0%,var(--tinta) 55%)}
+
+/* cabecera: el local elegido */
+.chip-loc{max-width:220px}
+.chip-loc .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-loc.sin-local{background:var(--oro);color:var(--sobre-oro);border-color:var(--oro)}
+
+/* portada */
+.hero-loc{padding:30px 0 0;isolation:isolate}
+.hero-loc::before,.hero-loc::after{display:none}
+.hero-fondo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-fondo img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(1.15) contrast(1.05);transform:scale(1.06);animation:respira 18s ease-in-out infinite alternate}
+.hero-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tinta) 8%,rgba(14,11,8,.78) 45%,rgba(14,11,8,.35) 100%),linear-gradient(0deg,var(--tinta) 4%,rgba(14,11,8,0) 45%)}
+@keyframes respira{to{transform:scale(1.14) translate(-1.5%,1%)}}
+.hero-g2{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
+.hero-g2>*{min-width:0}
+.hero-loc h1{font-size:clamp(56px,6.6vw,100px);line-height:.86}
+.hero-loc h1 span:nth-child(2) i{color:var(--oro);animation-delay:.12s}
+.hero-loc .lead{margin:16px 0 18px;font-size:18px}
+.premio-3d{display:flex;align-items:center;gap:14px;max-width:470px;background:rgba(255,255,255,.06);border:1px solid rgba(245,179,1,.35);border-radius:16px;padding:10px 16px 10px 10px;animation:aparece .8s .7s both}
+.premio-3d img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.premio-3d p{font-size:14.5px;color:#D8CDBB;line-height:1.4}
+.premio-3d strong{color:#fff}
+.hero-3d{position:relative;display:grid;place-items:center;min-height:0;margin:-20px 0 -40px}
+.hero-3d .halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.42),rgba(224,48,30,.12) 45%,transparent 68%);filter:blur(8px)}
+.flota3d{position:relative;width:min(430px,100%);filter:drop-shadow(0 40px 40px rgba(0,0,0,.55));animation:flota3d 6s ease-in-out infinite,entra3d 1.1s cubic-bezier(.2,.9,.2,1) both}
+.sombra3d{position:absolute;bottom:4%;width:52%;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);animation:sombra3d 6s ease-in-out infinite}
+@keyframes flota3d{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+@keyframes sombra3d{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
+@keyframes entra3d{from{opacity:0;transform:translateY(60px) scale(.85) rotate(-8deg)}}
+.elegir{position:relative;padding:0 0 54px}
+.elegir-cab{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.elegir-cab .t{font-size:clamp(34px,3.6vw,48px);color:#fff}
+.cerca{color:#fff;padding:10px 18px;font-size:15px}
+.locs-h{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.loc-h{position:relative;height:220px;border-radius:18px;overflow:hidden;text-align:left;color:#fff;background:#1d1610;border:2px solid rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.9,.2,1),border-color .3s,box-shadow .3s;animation:aparece .7s calc(.75s + var(--i,0)*.08s) both}
+.loc-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.9,.2,1),filter .4s;filter:brightness(.62) saturate(1.1)}
+.loc-h::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,11,8,.95) 8%,rgba(14,11,8,0) 62%)}
+.loc-h:hover{transform:translateY(-4px);border-color:rgba(245,179,1,.6);box-shadow:0 24px 40px -18px rgba(0,0,0,.8)}
+.loc-h:hover img{transform:scale(1.06);filter:brightness(.75) saturate(1.2)}
+.loc-h[aria-pressed="true"]{border-color:var(--oro);box-shadow:0 0 0 4px rgba(245,179,1,.25),0 24px 40px -18px rgba(0,0,0,.8)}
+.loc-h .est{position:absolute;top:12px;left:12px;z-index:1;background:rgba(14,11,8,.72);backdrop-filter:blur(6px);font-size:12.5px;padding:5px 10px}
+.loc-h-txt{position:absolute;left:16px;right:16px;bottom:52px;z-index:1;display:flex;flex-direction:column}
+.loc-h-txt b{font-family:var(--f-titulo);font-weight:400;font-size:34px;line-height:.95;text-transform:uppercase}
+.loc-h-txt small{color:#CFC5B5;font-size:14px;margin-top:2px}
+.loc-h-ir{position:absolute;left:16px;bottom:14px;z-index:1;font-weight:800;font-size:14px;background:#fff;color:var(--tinta);border-radius:999px;padding:6px 14px;transition:background .25s}
+.loc-h:hover .loc-h-ir{background:var(--oro)}
+.loc-h[aria-pressed="true"] .loc-h-ir{background:var(--oro);color:var(--sobre-oro)}
+
+/* novedades y estrellas */
+.destacados{background:radial-gradient(90% 70% at 100% 0%,#FFE7A8 0%,rgba(255,231,168,0) 60%),linear-gradient(180deg,#FFFBF2,#F7EEDC);overflow:hidden}
+.ingr{position:absolute;pointer-events:none;user-select:none;z-index:0}
+.ingr-a{width:min(760px,60vw);right:-150px;top:-60px;opacity:.95;transform:rotate(8deg)}
+.destacados .env{position:relative;z-index:1}
+.destacados .kicker{color:#B57E00}
+.loc-estado{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.loc-estado .btn{padding:10px 16px;font-size:14.5px}
+.dest-g{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch}
+.novedad{background:var(--tinta);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 30px 60px -30px rgba(14,11,8,.6)}
+.nov-foto{position:relative;aspect-ratio:16/9;overflow:hidden}
+.nov-foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.novedad:hover .nov-foto img{transform:scale(1.04)}
+.nov-foto::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,var(--tinta),transparent)}
+.tag-n{position:absolute;top:16px;left:16px;z-index:1;background:var(--ketchup);color:#fff;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(224,48,30,.8);animation:late 2.4s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.nov-txt{padding:0 28px 26px;margin-top:-34px;position:relative;z-index:1}
+.nov-txt h3{font-size:clamp(52px,5.2vw,76px)}
+.nov-txt p{color:#CFC5B5;max-width:46ch;margin:6px 0 16px}
+.nov-pie{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nov-pie .pr{font-family:var(--f-titulo);font-size:46px;color:var(--oro);margin-right:8px;line-height:1}
+.nov-pie .btn.borde{color:#fff}
+.tambien{margin-top:14px;font-size:14.5px;color:#B9AE9E}
+.tambien button{color:var(--oro);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.estrellas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.est-tit{grid-column:1/-1;font-family:var(--f-titulo);font-size:34px;text-transform:uppercase;line-height:1}
+.estrella-c{background:var(--papel);border:1px solid var(--linea);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s}
+.estrella-c:hover{transform:translateY(-3px);box-shadow:0 20px 34px -20px rgba(14,11,8,.5)}
+.estrella-c img{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform .6s}
+.estrella-c:hover img{transform:scale(1.05)}
+.estrella-c .tag-e{position:absolute;top:10px;left:10px;background:var(--oro);color:var(--sobre-oro);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.estrella-c b{padding:10px 12px 0;font-size:16px;line-height:1.2}
+.estrella-c .pr{padding:2px 12px 12px;font-weight:800;color:#B57E00}
+
+/* combos */
+.combos{background:var(--oro);color:var(--sobre-oro);overflow:hidden}
+.combos .marca-agua{right:-20px;top:10px;-webkit-text-stroke:2px rgba(26,16,0,.12)}
+.combos .kicker{color:var(--sobre-oro)}
+.combos .intro{color:#4A3600}
+.combos-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.combo{background:var(--papel);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 26px 50px -30px rgba(26,16,0,.7);transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.combo:hover{transform:translateY(-5px) rotate(-.4deg)}
+.combo.top{background:var(--tinta);color:#fff}
+.combo-img{display:block;background:radial-gradient(circle at 50% 60%,#FFF4D2,#F6DC93 70%);aspect-ratio:3/2;overflow:hidden}
+.combo.top .combo-img{background:radial-gradient(circle at 50% 60%,#4A3415,#1A130C 70%)}
+.combo-img img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.combo:hover .combo-img img{transform:scale(1.06) translateY(-4px)}
+.ahorro{position:absolute;top:14px;right:14px;z-index:1;background:var(--ketchup);color:#fff;font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px;transform:rotate(4deg);box-shadow:0 10px 20px -8px rgba(224,48,30,.8)}
+.combo-txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.combo-txt h3{font-size:38px}
+.combo-txt p{font-size:15px;color:var(--suave);margin:4px 0 14px}
+.combo.top .combo-txt p{color:#B9AE9E}
+.combo-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.combo-pie .pr{font-family:var(--f-titulo);font-size:44px;line-height:1}
+.combo.top .combo-pie .pr{color:var(--oro)}
+.combo-pie s{font-family:var(--f-texto);font-size:15px;color:var(--suave);margin-left:8px;font-weight:600}
+.combo-pie .btn{padding:12px 22px}
+
+/* carta por partes */
+.barra-carta{position:sticky;top:var(--cab);z-index:30;background:rgba(246,238,223,.97);backdrop-filter:blur(10px);margin-inline:-12px;padding:10px 12px;border-radius:0 0 16px 16px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;box-shadow:0 12px 20px -18px rgba(14,11,8,.5)}
+.saltos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.saltos::-webkit-scrollbar{display:none}
+.saltos a{flex:none;text-decoration:none;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px;background:var(--papel);border:1.5px solid var(--linea);transition:background .2s,color .2s,border-color .2s}
+.saltos a sup{font-size:11px;margin-left:3px;color:var(--suave)}
+.saltos a:hover{border-color:var(--tinta)}
+.saltos a.activo{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.saltos a.activo sup{color:var(--oro)}
+.saltos a.sin-platos{opacity:.4}
+.estado-carta button{font-weight:700;text-decoration:underline;color:var(--ketchup)}
+.bloque-c{margin-top:46px;scroll-margin-top:calc(var(--cab) + 120px)}
+.bloque-cab{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--tinta)}
+.bloque-cab .ico3d{width:84px;height:84px;object-fit:contain;flex:none;filter:drop-shadow(0 10px 12px rgba(14,11,8,.25));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.bloque-c:hover .ico3d{transform:rotate(-6deg) scale(1.06)}
+.bloque-cab h3{font-size:clamp(40px,4.4vw,58px)}
+.bloque-cab p{color:var(--suave);font-size:15px}
+.bloque-cab .cuantos{margin-left:auto;font-weight:800;font-size:14px;color:var(--suave);white-space:nowrap}
+.sellos{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.sellos .sello{position:static;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.sello.nuevo{background:var(--ketchup);color:#fff}
+.sello.estrella{background:var(--oro);color:var(--sobre-oro)}
+.sello.campeona{background:var(--tinta);color:var(--oro)}
+.sello.combo{background:var(--ketchup);color:#fff}
+.etq .comp{background:#EFE6D6;color:var(--tinta)}
+.foto.r3d{object-fit:contain;padding:4%;background:radial-gradient(circle at 50% 58%,#FFF4D2,#F3DFAE 72%)}
+.es-combo .img{background:radial-gradient(circle at 50% 58%,#FFF4D2,#F3DFAE 72%)}
+
+/* food truck */
+.truck{background:radial-gradient(80% 90% at 75% 40%,#3A2610 0%,#120D08 62%);color:#fff;overflow:hidden}
+.truck-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.truck-g>*{min-width:0}
+.truck .intro{color:#CFC5B5}
+.truck-datos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 28px}
+.truck-datos li{border-top:2px solid var(--oro);padding-top:10px}
+.truck-datos b{display:block;font-family:var(--f-titulo);font-weight:400;font-size:30px;line-height:1;color:var(--oro)}
+.truck-datos span{font-size:14px;color:#B9AE9E}
+.truck-video{position:relative;border-radius:24px;overflow:hidden;border:2px solid rgba(245,179,1,.35);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(245,179,1,.4);background:#120D08;aspect-ratio:16/9}
+.truck-video video{width:100%;height:100%;object-fit:cover;display:block}
+.truck-video .play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(14,11,8,.7);backdrop-filter:blur(6px);color:var(--oro);display:grid;place-items:center;border:1px solid rgba(245,179,1,.5);transition:transform .2s,background .2s}
+.truck-video .play:hover{transform:scale(1.08);background:var(--oro);color:var(--tinta)}
+.truck-video .play svg{width:20px}
+
+/* redes de cada local */
+.flot button.f-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);color:#fff}
+.flot button.f-wa{background:#25D366;color:#fff}
+.dlg-redes{margin:auto;width:min(520px,94vw);border:0;border-radius:24px;padding:0;background:var(--papel);color:var(--tinta);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden}
+.dlg-redes[open]{animation:dlgEntra .35s cubic-bezier(.2,.9,.2,1)}
+.dlg-redes::backdrop{background:rgba(14,11,8,.6);backdrop-filter:blur(4px)}
+@keyframes dlgEntra{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.rd-cab{display:flex;align-items:center;gap:14px;padding:20px 20px 14px}
+.rd-cab h2{font-size:34px;line-height:1}
+.rd-cab p{font-size:14.5px;color:var(--suave);margin-top:4px}
+.rd-cab .cerrar{margin-left:auto;align-self:flex-start;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#F0E8DA;flex:none}
+.rd-cab .cerrar svg{width:18px}
+.rd-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
+.rd-ico svg{width:28px;height:28px}
+.rd-ico.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)}
+.rd-ico.wa{background:#25D366}
+.rd-lista{list-style:none;padding:0 12px 14px;display:flex;flex-direction:column;gap:6px}
+.rd-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;text-decoration:none;transition:background .2s}
+.rd-item:hover{background:#F3EBDD}
+.rd-item img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none}
+.rd-item span:nth-child(2){display:flex;flex-direction:column;min-width:0;flex:1}
+.rd-item b{font-size:16.5px}
+.rd-item b em{font-style:normal;font-size:11.5px;background:var(--oro);color:var(--sobre-oro);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.rd-item small{color:var(--suave);font-size:13.5px}
+.rd-btn{font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;color:#fff;flex:none}
+.rd-item.ig .rd-btn{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)}
+.rd-item.wa .rd-btn{background:#25D366}
+
+@media (max-width:1100px){
+  .locs-h{grid-template-columns:repeat(2,1fr)}
+  .loc-h{height:200px}
+}
+@media (max-width:900px){
+  .hero-g2{grid-template-columns:1fr}
+  .hero-3d{min-height:0;order:-1;max-width:340px;margin:0 auto -10px}
+  .dest-g,.truck-g{grid-template-columns:1fr}
+  .combos-g{grid-template-columns:1fr}
+  .ingr-a{width:520px;right:-220px;top:-40px;opacity:.5}
+}
+@media (max-width:620px){
+  .locs-h{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
+  .locs-h::-webkit-scrollbar{display:none}
+  .loc-h{flex:0 0 74%;scroll-snap-align:start;height:210px}
+  .estrellas{grid-template-columns:1fr 1fr}
+  .truck-datos{grid-template-columns:1fr 1fr 1fr}
+  .truck-datos b{font-size:24px}
+  .bloque-cab .ico3d{width:62px;height:62px}
+  .bloque-cab .cuantos{display:none}
+  .chip-loc{max-width:46px;padding:0 12px}.chip-loc .txt{display:none}
+  .nov-txt{padding:0 18px 20px}
+}
+@media (max-width:440px){.chip-loc{display:none}}
+@media (max-width:620px){.hero-3d{display:none}.hero-loc .lead{font-size:16px;margin:12px 0 14px}.premio-3d{padding:6px 12px 6px 6px}.premio-3d img{width:46px;height:46px}.premio-3d p{font-size:13px}.elegir{padding-top:6px}.elegir-cab{flex-wrap:nowrap;align-items:center}.elegir-cab .t{font-size:30px}.cerca{padding:8px 12px;font-size:13.5px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){
+  .hero-fondo img,.flota3d,.sombra3d,.tag-n{animation:none}
+}
 .aviso-demo{position:relative;z-index:200;background:#1f6feb;color:#fff;font:600 13px/1.4 Archivo,system-ui,sans-serif;text-align:center;padding:7px 14px}
 .aviso-demo a{color:#fff}
 </style>
@@ -769,20 +980,21 @@ dialog{margin:auto}
       <div class="sugerencias" id="sugerencias" role="listbox"></div>
     </div>
     <div class="cab-acc">
+      <button type="button" class="pastilla chip-loc sin-local" id="chipLoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="txt" id="chipLocTxt">Elige local</span></button>
       <button class="pastilla" id="abrirMisRes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="txt">Mi reserva</span></button>
       <button class="pastilla pedido" id="abrirPedido" aria-label="Ver mi pedido para recoger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.3 12H6.3z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="txt">Pedido</span><span class="contador" id="contador">0</span></button>
     </div>
   </div>
   <nav class="cab-2" aria-label="Secciones">
     <ul class="env" id="navSec">
-      <li><a href="#inicio" class="activo">Inicio</a></li>
-      <li><a href="#carta" data-cat="Burgers">Burgers</a></li>
-      <li><a href="#carta" data-cat="Entrantes">Entrantes</a></li>
-      <li><a href="#carta" data-cat="Postres">Postres</a></li>
-      <li><a href="#carta" data-cat="Bebidas">Bebidas</a></li>
-      <li><a href="#taller">Arma tu burger</a></li>
-      <li><a href="#locales">Locales</a></li>
+      <li><a href="#inicio" class="activo">Elige local</a></li>
+      <li><a href="#novedades">Novedades</a></li>
+      <li><a href="#combos">Combos</a></li>
+      <li><a href="#carta">Carta</a></li>
       <li><a href="#reservar">Reservar</a></li>
+      <li><a href="#taller">Arma tu burger</a></li>
+      <li><a href="#foodtruck">Food truck</a></li>
+      <li><a href="#locales">Locales</a></li>
       <li><a href="#dudas">Dudas</a></li>
     </ul>
   </nav>
@@ -790,41 +1002,60 @@ dialog{margin:auto}
 
 <main id="principal">
 
-<!-- ============ PORTADA ============ -->
-<section class="hero" id="inicio">
-  <span class="marca-agua" aria-hidden="true">LION</span>
-  <div class="env hero-g">
-    <div>
-      <span class="kicker">Hamburguesas a la brasa · Guadalajara</span>
-      <h1><span><i>Ruge</i></span><span><i>de hambre.</i></span><span><i>Aquí comes.</i></span></h1>
-      <p class="lead">Carne madurada a la brasa, pan brioche y patatas cortadas cada mañana. Cuatro locales, reserva en un minuto y pedido para recoger sin esperar cola.</p>
-      <div class="botones">
-        <a class="btn" href="#reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reservar mesa</a>
-        <a class="btn borde" href="#carta">Ver la carta</a>
-      </div>
-      <div class="chips" aria-hidden="true"><span>Carne madurada</span><span>A la brasa</span><span>Sin gluten</span></div>
-      <div class="premio">
-        <span class="copa"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></span>
-        <p><strong>Campeones de la II Ruta de la Hamburguesa de Madrid y Alrededores</strong> con la Emmy Lion. La tienes en la carta.</p>
+<!-- ============ PORTADA: ELIGE TU LOCAL ============ -->
+<section class="hero hero-loc" id="inicio">
+  <div class="hero-fondo" aria-hidden="true"><img src="img/photo-f36666747.webp" alt="" fetchpriority="high"></div>
+  <div class="env hero-g2">
+    <div class="hero-txt">
+      <span class="kicker">Hamburguesas a la brasa · 4 locales</span>
+      <h1><span><i>Ruge de hambre.</i></span><span><i>Elige tu Lion.</i></span></h1>
+      <p class="lead">Elige tu local y te enseñamos su carta, sus mesas libres y lo que acaba de salir de la brasa.</p>
+      <div class="premio premio-3d">
+        <img src="img/3d-trofeo-500.webp" alt="" width="64" height="64">
+        <p><strong>Campeones de la II Ruta de la Hamburguesa de Madrid y Alrededores</strong> con la Emmy Lion.</p>
       </div>
     </div>
-
-    <div class="escaparate">
-      <span class="kicker">Top ventas</span>
-      <p class="t">Las que más rugen</p>
-      <div class="abanico" id="abanico" aria-live="polite"></div>
-      <div class="pestanas-h" role="tablist" aria-label="Escaparate" id="pestanasHero"></div>
+    <div class="hero-3d" aria-hidden="true">
+      <span class="halo"></span>
+      <img class="flota3d" src="img/3d-burger-hero-960.webp" srcset="img/3d-burger-hero-500.webp 500w, img/3d-burger-hero-960.webp 960w, img/3d-burger-hero.webp 1400w" sizes="(max-width:900px) 70vw, 560px" alt="">
+      <span class="sombra3d"></span>
     </div>
+  </div>
+  <div class="env elegir">
+    <div class="elegir-cab">
+      <h2 class="t">¿Dónde comes hoy?</h2>
+      <button type="button" class="btn borde cerca" id="masCerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>El más cercano</button>
+    </div>
+    <div class="locs-h" id="locsHero"></div>
   </div>
 </section>
 
 <div class="cinta-m" aria-hidden="true"><div id="cinta"></div></div>
 
-<!-- ============ QUÉ TE APETECE ============ -->
-<section class="sec claro" id="antojos">
+<!-- ============ NOVEDADES Y PLATOS ESTRELLA ============ -->
+<section class="sec destacados" id="novedades">
+  <img class="ingr ingr-a" src="img/3d-ingredientes-960.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="env">
-    <div class="cab-sec"><div><span class="kicker">Para empezar</span><h2>¿Qué te apetece?</h2></div></div>
-    <div class="antojos" id="listaAntojos"></div>
+    <div class="cab-sec">
+      <div><span class="kicker" id="kNov">Novedades</span><h2>Lo nuevo y lo que más ruge</h2></div>
+      <div class="loc-estado" id="locEstado"></div>
+    </div>
+    <div class="dest-g">
+      <article class="novedad" id="novedad"></article>
+      <div class="estrellas" id="estrellas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMBOS ============ -->
+<section class="sec combos" id="combos">
+  <span class="marca-agua" aria-hidden="true">COMBOS</span>
+  <div class="env">
+    <div class="cab-sec">
+      <div><span class="kicker">Combos</span><h2>Más hambre, menos precio</h2>
+      <p class="intro">Burger, patatas y bebida juntas salen más baratas. Se piden para recoger, a domicilio o en el local.</p></div>
+    </div>
+    <div class="combos-g" id="combosG"></div>
   </div>
 </section>
 
@@ -832,12 +1063,12 @@ dialog{margin:auto}
 <section class="sec capa claro" id="carta">
   <div class="env">
     <div class="cab-sec">
-      <div><span class="kicker">La carta</span><h2>Todo lo que sale de la brasa</h2>
-      <p class="intro">Toca «Añadir al pedido» y lo recoges en tu local a la hora que digas. Si prefieres sentarte, reserva mesa más abajo.</p></div>
+      <div><span class="kicker" id="kCarta">La carta</span><h2 id="tCarta">La carta</h2>
+      <p class="intro">Toca un plato para verlo en grande. Lo añades al pedido para recoger o a domicilio, o reservas mesa justo debajo.</p></div>
       <a class="enlace" href="#taller">¿Ninguna te convence? Ármala tú</a>
     </div>
-    <div class="barra-carta">
-      <div class="tabs" role="tablist" aria-label="Categorías" id="tabs"></div>
+    <div class="barra-carta" id="barraCarta">
+      <nav class="saltos" id="saltos" aria-label="Partes de la carta"></nav>
       <div class="filtros" role="group" aria-label="Filtrar" id="filtros">
         <button class="filtro" aria-pressed="false" data-f="sg" style="--c:#4E8A2E"><i></i>Sin gluten</button>
         <button class="filtro" aria-pressed="false" data-f="veg" style="--c:#6F8F1E"><i></i>Vegetariano</button>
@@ -846,90 +1077,8 @@ dialog{margin:auto}
       </div>
     </div>
     <p class="estado-carta" id="estadoCarta" aria-live="polite"></p>
-    <div class="rejilla" id="rejilla"></div>
+    <div id="bloquesCarta"></div>
     <p class="nota">Precios con IVA incluido. Todos los platos pueden contener trazas de alérgenos: pregúntanos y te decimos qué lleva cada uno. Las burgers sin gluten se preparan en plancha separada.</p>
-  </div>
-</section>
-
-<!-- ============ ARMA TU BURGER ============ -->
-<section class="sec oscuro" id="taller">
-  <div class="env taller">
-    <span class="marca-agua" aria-hidden="true">TUYA</span>
-    <div class="lienzo" aria-live="polite">
-      <span class="nombre-b" id="nombreB">Tu burger</span>
-      <svg id="svgTaller" viewBox="0 0 300 300" aria-hidden="true"></svg>
-      <span class="plato"></span>
-      <span class="total"><small>Precio</small><span id="precioB">10 €</span></span>
-      <span class="kcal"><b id="kcalB">0</b>kcal aprox.</span>
-    </div>
-    <div>
-      <span class="kicker">Arma tu burger</span>
-      <h2>Capa a capa, como tú la quieras</h2>
-      <p class="intro" style="margin-bottom:30px">Elige pan, carne, queso y extras. La ves montarse en directo y la añades a tu pedido con su precio.</p>
-      <div id="opcionesTaller"></div>
-      <div class="acc">
-        <button class="btn" id="anadirB">Añadir a mi pedido</button>
-        <button class="btn borde" id="azarB">Sorpréndeme</button>
-        <button class="btn borde" id="limpiarB">Empezar de cero</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CÓMO LA HACEMOS ============ -->
-<section class="sec claro" id="como">
-  <div class="env">
-    <div class="cab-sec"><div><span class="kicker">Cómo la hacemos</span><h2>Lo que no se ve en la foto</h2>
-      <p class="intro">Una burger buena depende de tres cosas. Esto es lo que hacemos con cada una antes de que llegue a tu mesa.</p></div></div>
-
-    <div class="bloque">
-      <div class="panel"><span class="palabra" aria-hidden="true">CARNE</span>
-        <svg class="flota" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="112" rx="82" ry="42" fill="#5A2E14" stroke="#120a04" stroke-width="5"/><ellipse cx="100" cy="100" rx="82" ry="42" fill="#7a3d1b" stroke="#120a04" stroke-width="5"/><path d="M50 92l26 0M90 82l34 0M70 112l40 0M120 104l30 0" stroke="#3d1c0a" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="60" r="16" fill="#F5B301" stroke="#120a04" stroke-width="4"/><path d="M144 60l5 5 8-9" stroke="#120a04" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
-      </div>
-      <div>
-        <span class="kicker">Carne</span><h2>Madurada y picada cada día</h2>
-        <p class="intro">Vaca seleccionada, madurada en cámara y picada en el local por la mañana. Sin congelar y sin rellenos: solo carne y sal en escamas.</p>
-        <ul class="lista-ok"><li>Picada cada mañana en el propio local.</li><li>180 g por pieza, 360 g en las dobles.</li><li>Te preguntamos el punto: al gusto, nunca recocida.</li></ul>
-        <div class="dato-g"><div><b>180 g</b>por pieza</div><div><b>0</b>congelados</div><div><b>1</b>picada al día</div></div>
-      </div>
-    </div>
-
-    <div class="bloque inv">
-      <div class="panel"><span class="palabra" aria-hidden="true">BRASA</span>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><g class="flota"><path d="M100 40c18 28 40 40 40 74a40 40 0 0 1-80 0c0-20 10-28 16-40 4 12 10 16 14 18-2-20 2-36 10-52z" fill="#E0301E" stroke="#120a04" stroke-width="5" stroke-linejoin="round"/><path d="M100 98c10 14 18 20 18 34a18 18 0 0 1-36 0c0-10 8-16 18-34z" fill="#F5B301" stroke="#120a04" stroke-width="4" stroke-linejoin="round"/></g><path d="M30 170h140M40 182h120" stroke="#F5B301" stroke-width="7" stroke-linecap="round"/></svg>
-      </div>
-      <div>
-        <span class="kicker">Brasa</span><h2>Fuego de verdad, no plancha</h2>
-        <p class="intro">La carne se hace sobre brasa de carbón vegetal. Por eso sabe a parrilla y por fuera queda tostada mientras dentro sigue jugosa.</p>
-        <ul class="lista-ok"><li>Carbón vegetal de encina.</li><li>Sellada a alta temperatura y reposada antes de montar.</li><li>Plancha aparte para las burgers sin gluten y vegetales.</li></ul>
-      </div>
-    </div>
-
-    <div class="bloque">
-      <div class="panel"><span class="palabra" aria-hidden="true">PAN</span>
-        <svg class="flota" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 120q0-80 70-80t70 80z" fill="#E8A447" stroke="#120a04" stroke-width="5" stroke-linejoin="round"/><path d="M55 85q20-30 55-32" stroke="#F6C77A" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#FFF3D6" stroke="#120a04" stroke-width="2"><ellipse cx="80" cy="74" rx="4" ry="7" transform="rotate(-30 80 74)"/><ellipse cx="110" cy="64" rx="4" ry="7"/><ellipse cx="135" cy="82" rx="4" ry="7" transform="rotate(30 135 82)"/><ellipse cx="100" cy="94" rx="4" ry="7" transform="rotate(-60 100 94)"/></g><path d="M30 130h140q0 30-30 30H60q-30 0-30-30z" fill="#D99032" stroke="#120a04" stroke-width="5" stroke-linejoin="round"/></svg>
-      </div>
-      <div>
-        <span class="kicker">Pan</span><h2>Brioche tostado con mantequilla</h2>
-        <p class="intro">Un brioche tierno hecho para nosotros por un obrador de la provincia. Lo tostamos con mantequilla justo antes de montar para que no se empape.</p>
-        <ul class="lista-ok"><li>Llega fresco cada mañana.</li><li>Opción sin gluten en todas las burgers (+1 €).</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LOCALES ============ -->
-<section class="sec capa claro" id="locales">
-  <div class="env">
-    <div class="cab-sec"><div><span class="kicker">Locales</span><h2>Cuatro guaridas, una carta</h2>
-      <p class="intro">Elige el que te pille más cerca. El estado de cada local se actualiza solo según su horario.</p></div></div>
-    <div class="loc-g">
-      <div class="lista-loc" id="listaLoc"></div>
-      <div class="mapa" id="mapa">
-        <div class="consent" id="consentMapa"><div><p>El mapa lo muestra Google, que usa sus propias cookies.</p><button class="btn negro" id="verMapa">Ver el mapa</button></div></div>
-        <div class="ficha-mapa"><b id="fichaNom"></b><div class="acc"><a class="btn borde" id="fichaTel" href="#" style="color:#fff">Llamar</a><a class="btn" id="fichaRuta" target="_blank" rel="noopener">Cómo llegar</a></div></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1007,6 +1156,70 @@ dialog{margin:auto}
   </div>
 </section>
 
+<!-- ============ ARMA TU BURGER ============ -->
+<section class="sec oscuro" id="taller">
+  <div class="env taller">
+    <span class="marca-agua" aria-hidden="true">TUYA</span>
+    <div class="lienzo" aria-live="polite">
+      <span class="nombre-b" id="nombreB">Tu burger</span>
+      <svg id="svgTaller" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <span class="plato"></span>
+      <span class="total"><small>Precio</small><span id="precioB">10 €</span></span>
+      <span class="kcal"><b id="kcalB">0</b>kcal aprox.</span>
+    </div>
+    <div>
+      <span class="kicker">Arma tu burger</span>
+      <h2>Capa a capa, como tú la quieras</h2>
+      <p class="intro" style="margin-bottom:30px">Elige pan, carne, queso y extras. La ves montarse en directo y la añades a tu pedido con su precio.</p>
+      <div id="opcionesTaller"></div>
+      <div class="acc">
+        <button class="btn" id="anadirB">Añadir a mi pedido</button>
+        <button class="btn borde" id="azarB">Sorpréndeme</button>
+        <button class="btn borde" id="limpiarB">Empezar de cero</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOD TRUCK ============ -->
+<section class="sec truck" id="foodtruck">
+  <div class="env truck-g">
+    <div class="truck-txt">
+      <span class="kicker">Lion sobre ruedas</span>
+      <h2>El food truck de los campeones</h2>
+      <p class="intro">La misma brasa, en tu fiesta, boda, evento de empresa o festival. Llegamos, abrimos y en diez minutos sale la primera burger.</p>
+      <ul class="truck-datos">
+        <li><b>Hasta 300</b><span>burgers por servicio</span></li>
+        <li><b>Carta corta</b><span>la Emmy, la Kin y una veggie</span></li>
+        <li><b>Todo incluido</b><span>cocinero, montaje y recogida</span></li>
+      </ul>
+      <div class="botones"><a class="btn" id="truckWa" href="#" target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a></div>
+    </div>
+    <div class="truck-video">
+      <video id="truckVideo" muted playsinline preload="none" poster="img/3d-truck-poster.webp" aria-label="Animación: el food truck de The Lion Burger llega, abre su mostrador y muestra la hamburguesa campeona">
+        <source src="img/foodtruck.webm" type="video/webm">
+        <source src="img/foodtruck.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="play" id="truckPlay" aria-label="Volver a ver la animación"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCALES ============ -->
+<section class="sec capa claro" id="locales">
+  <div class="env">
+    <div class="cab-sec"><div><span class="kicker">Locales</span><h2>Cuatro guaridas, una carta</h2>
+      <p class="intro">Elige el que te pille más cerca. El estado de cada local se actualiza solo según su horario.</p></div></div>
+    <div class="loc-g">
+      <div class="lista-loc" id="listaLoc"></div>
+      <div class="mapa" id="mapa">
+        <div class="consent" id="consentMapa"><div><p>El mapa lo muestra Google, que usa sus propias cookies.</p><button class="btn negro" id="verMapa">Ver el mapa</button></div></div>
+        <div class="ficha-mapa"><b id="fichaNom"></b><div class="acc"><a class="btn borde" id="fichaTel" href="#" style="color:#fff">Llamar</a><a class="btn" id="fichaRuta" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MANIFIESTO ============ -->
 <section class="sec manif">
   <span class="marca-agua" aria-hidden="true">MANADA</span>
@@ -1056,10 +1269,20 @@ dialog{margin:auto}
 <!-- Flotantes -->
 <div class="flot">
   <a class="f-loc" href="#locales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="txt">Locales</span></a>
-  <a class="f-ig" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span class="txt">Lion</span></a>
-  <a class="f-wa" id="fWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+  <button type="button" class="f-ig" id="fIg" aria-label="Instagram de cada local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span class="txt">Lion</span></button>
+  <button type="button" class="f-wa" id="fWa" aria-label="WhatsApp de cada local"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></button>
   <button class="f-ia" id="abrirChat" aria-expanded="false" aria-controls="chat"><span class="punto"></span><span class="txt">¿Te ayudo?</span><svg class="solo-movil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span class="sr">Abrir asistente</span></button>
 </div>
+
+<!-- Instagram y WhatsApp de cada local -->
+<dialog class="dlg-redes" id="dlgRedes" aria-labelledby="rTitulo">
+  <div class="rd-cab">
+    <span class="rd-ico" id="rIco" aria-hidden="true"></span>
+    <div><h2 class="t" id="rTitulo">Escríbenos</h2><p id="rSub"></p></div>
+    <button type="button" class="cerrar" id="rCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <ul class="rd-lista" id="rLista"></ul>
+</dialog>
 
 <!-- Pedido -->
 <div class="velo" id="velo"></div>
@@ -1132,6 +1355,17 @@ const NEGOCIO = {
     { id:"azuqueca", nombre:"Azuqueca",       ciudad:"Azuqueca de Henares", dir:"Av. de Alcalá · Azuqueca de Henares", tel:"949 41 04 94", nota:"", extras:["Terraza","Parking"], confirmado:false },
     { id:"alcala",   nombre:"Alcalá",         ciudad:"Alcalá de Henares", dir:"Centro · Alcalá de Henares", tel:"949 41 04 94", nota:"", extras:["Sala grupos"], confirmado:false }
   ],
+  // Instagram y WhatsApp de cada local. POR CONFIRMAR: no hemos encontrado sus cuentas; sin «ig» el enlace busca el local en Google.
+  redes: {
+    taracena: { wa:"34949410494", ig:"" },
+    gourmet:  { wa:"34949410494", ig:"" },
+    azuqueca: { wa:"34949410494", ig:"" },
+    alcala:   { wa:"34949410494", ig:"" }
+  },
+  // foto de cada local en la portada (de ejemplo: un plato de la carta; cambiar por la foto de cada local)
+  fotoLocal: { taracena:"kin", gourmet:"emmy", azuqueca:"rugido", alcala:"sabana" },
+  // coordenadas aproximadas para «El más cercano» (POR CONFIRMAR: las de Azuqueca y Alcalá son del centro del pueblo)
+  geo: { taracena:[40.6405,-3.1575], gourmet:[40.6262,-3.1719], azuqueca:[40.5646,-3.2671], alcala:[40.4818,-3.3643] },
   // día (0 domingo … 6 sábado): [comidas, cenas]; null = cerrado ese turno. POR CONFIRMAR
   horario: { 1:[null,["20:00","23:30"]], 2:[["13:00","16:00"],["20:00","23:30"]], 3:[["13:00","16:00"],["20:00","23:30"]], 4:[["13:00","16:00"],["20:00","23:30"]], 5:[["13:00","16:30"],["20:00","00:30"]], 6:[["13:00","16:30"],["20:00","00:30"]], 0:[["13:00","16:30"],["20:00","23:30"]] },
   // capas de abajo arriba: pan, carne, doble, veg, queso, provolone, cabra, bacon, lechuga, tomate, cebolla, caram, pepinillo, jalapeno, huevo, setas, salsa, aguacate, crispy, panArriba, panNegro
@@ -1155,7 +1389,11 @@ const NEGOCIO = {
     { id:"refresco", n:"Refrescos", cat:"Bebidas", p:2.8, d:"Cola, naranja, limón o tónica.", ico:"vasoR", t:["veg","sg"], kcal:140 },
     { id:"cana", n:"Cerveza de grifo", cat:"Bebidas", p:3, d:"Bien tirada. Pregunta por la artesana de temporada.", ico:"cerveza", t:["veg"], kcal:150 },
     { id:"limonada", n:"Limonada casera", cat:"Bebidas", p:3.5, d:"Con hierbabuena y un toque de jengibre.", ico:"vasoL", t:["veg","sg"], kcal:110 },
-    { id:"agua", n:"Agua", cat:"Bebidas", p:2, d:"Natural o con gas.", ico:"agua", t:["veg","sg"], kcal:0 }
+    { id:"agua", n:"Agua", cat:"Bebidas", p:2, d:"Natural o con gas.", ico:"agua", t:["veg","sg"], kcal:0 },
+    // Combos (POR CONFIRMAR: propuesta de ImpactWere; precio cerrado, el ahorro se calcula con los platos que incluye)
+    { id:"comboemmy", n:"Combo Campeón", cat:"Combos", p:20, d:"Emmy Lion, patatas de la casa y refresco o caña.", incluye:["emmy","patatas","refresco"], ico:"vasoR", t:[], kcal:1540, top:true },
+    { id:"combokin", n:"Combo Lion Kin", cat:"Combos", p:18.5, d:"Burger Lion Kin, patatas de la casa y refresco o caña.", incluye:["kin","patatas","refresco"], ico:"vasoR", t:[], kcal:1420 },
+    { id:"combomanada", n:"Menú Manada para 2", cat:"Combos", p:33, d:"Dos Clásicas, nachos de la manada para compartir y dos bebidas.", incluye:["clasica","clasica","nachos","refresco","refresco"], ico:"vasoR", t:[], kcal:2600, compartir:true }
   ],
   faq: [
     ["¿Tenéis opciones sin gluten?","Sí. Todas las burgers se pueden pedir con pan sin gluten (+1 €) y se hacen en plancha separada. Las patatas se fríen en freidora exclusiva. Avísanos de que eres celíaco al pedir."],
@@ -1268,6 +1506,7 @@ const dibujoSVG = p => p.capas ? `<svg viewBox="0 0 300 300" aria-hidden="true">
 /* ------------------ fotos y ficha ampliada de cada plato ------------------ */
 // Fotos DE EJEMPLO (Wikimedia Commons, licencias libres; créditos al pie de la página): sustituir por las del restaurante.
 const FOTOS = {
+  comboemmy:"3d-combo-emmy", combokin:"3d-combo-kin", combomanada:"3d-combo-manada",
   emmy:"photo-f48907315", kin:"photo-f87506642", rugido:"photo-f23107976", sabana:"photo-f114142453", trufada:"photo-f28968542",
   amanecer:"photo-f101532463", clasica:"photo-f25755785", leona:"photo-f62289313", patatas:"photo-f77734689", patlion:"photo-f83574816",
   alitas:"photo-f78707615", tequenos:"photo-f100534505", nachos:"photo-f175617094", cookie:"photo-f91985805", tarta:"photo-f10225888",
@@ -1276,7 +1515,7 @@ const FOTOS = {
 const fotoSrc = (f, w) => `img/${f}${w ? "-"+w : ""}.webp`;
 function fotoHTML(p, sizes = "(max-width:700px) 92vw, 340px", grande = false){
   const f = FOTOS[p.id]; if (!f) return "";
-  return `<img class="foto" src="${fotoSrc(f,960)}" srcset="${fotoSrc(f,500)} 500w, ${fotoSrc(f,960)} 960w${grande?`, ${fotoSrc(f)} 1280w`:""}" sizes="${sizes}" alt="${esc(p.n)}" loading="${grande?"eager":"lazy"}" decoding="async">`;
+  return `<img class="foto${f.startsWith("3d-") ? " r3d" : ""}" src="${fotoSrc(f,960)}" srcset="${fotoSrc(f,500)} 500w, ${fotoSrc(f,960)} 960w${grande?`, ${fotoSrc(f)} 1280w`:""}" sizes="${sizes}" alt="${esc(p.n)}" loading="${grande?"eager":"lazy"}" decoding="async">`;
 }
 const dibujo = p => FOTOS[p.id] ? fotoHTML(p, "240px") : dibujoSVG(p);
 let listaVisible = [];
@@ -1294,7 +1533,7 @@ const LLEVA = {
   patlion:["Patatas de la casa","Cheddar fundido","Bacon","Cebollino"],
   nachos:["Totopos","Guacamole","Pico de gallo","Jalapeño","Queso fundido"]
 };
-const MARIDA = { Burgers:["patlion","patatas","cana","limonada"], Entrantes:["kin","emmy","cana"], Postres:["batido","cookie","tarta"], Bebidas:["patatas","nachos","patlion"] };
+const MARIDA = { Burgers:["patlion","patatas","cana","limonada"], Entrantes:["kin","emmy","cana"], Postres:["batido","cookie","tarta"], Bebidas:["patatas","nachos","patlion"], Combos:["cookie","tarta","batido"] };
 const dlgP = $("#dlgProd");
 let ficha = { id:null, cant:1, mar:new Set(), lista:[] };
 function abrirFicha(id, lista){
@@ -1353,115 +1592,215 @@ const sumaMin = (h, m) => hhmm(aMin(h) + m);
 const ICO_BOLSA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 const ICO_MOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M12 17L9 9H6"/></svg>';
 
-const secciones = ["inicio","carta","taller","locales","reservar","dudas"];
+const secciones = ["inicio","novedades","combos","carta","reservar","taller","foodtruck","locales","dudas"];
 const obs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   $$("#navSec a").forEach(a => a.classList.toggle("activo", a.getAttribute("href")==="#"+e.target.id && (!a.dataset.cat || a.dataset.cat===catActual)));
 }), {rootMargin:"-45% 0px -50% 0px"});
 secciones.forEach(id => obs.observe(document.getElementById(id)));
-$$("#navSec a[data-cat]").forEach(a => a.addEventListener("click", () => { catActual = a.dataset.cat; pintarCarta(); }));
 
-/* ------------------ escaparate 3D ------------------ */
-const grupos = {
-  "Más pedidas": () => NEGOCIO.carta.filter(p => p.top && p.capas),
-  "Nuevas": () => NEGOCIO.carta.filter(p => p.nueva).concat(NEGOCIO.carta.filter(p=>p.id==="emmy")),
-  "Veggie": () => [NEGOCIO.carta.find(p=>p.id==="leona"), NEGOCIO.carta.find(p=>p.id==="sabana"), NEGOCIO.carta.find(p=>p.id==="clasica")],
-  "Para compartir": () => NEGOCIO.carta.filter(p => ["nachos","patlion","alitas"].includes(p.id))
+/* ------------------ elegir local (lo primero de la página) ------------------ */
+// Todo cuelga del local elegido: su carta, la reserva (ya con ese local), la recogida y la cabecera.
+let localSel = lee("local", null);
+if (localSel && !NEGOCIO.locales.some(l => l.id === localSel)) localSel = null;
+const locPor = id => NEGOCIO.locales.find(l => l.id === id);
+const fotoLoc = id => FOTOS[NEGOCIO.fotoLocal?.[id]];
+function estadoLocTxt(){
+  if (abiertoAhora()) return `Abierto · hasta las ${finTramoAhora()}`;
+  const p = proximaApertura(); return p ? `Cerrado · abre ${p}` : "Cerrado";
+}
+function pintarLocsHero(){
+  const ab = abiertoAhora(), est = estadoLocTxt();
+  $("#locsHero").innerHTML = NEGOCIO.locales.map((l, i) => { const f = fotoLoc(l.id); return `
+    <button type="button" class="loc-h" data-loc="${l.id}" aria-pressed="${l.id === localSel}" style="--i:${i}">
+      ${f ? `<img src="${fotoSrc(f, 500)}" srcset="${fotoSrc(f, 500)} 500w, ${fotoSrc(f, 960)} 960w" sizes="(max-width:620px) 74vw, 300px" alt="" loading="lazy">` : ""}
+      <span class="est ${ab ? "" : "cerrado"}"><i></i>${est}</span>
+      <span class="loc-h-txt"><b>${esc(l.nombre)}</b><small>${esc(l.ciudad)}</small></span>
+      <span class="loc-h-ir">${l.id === localSel ? "Tu local ✓" : "Ver su carta"}</span>
+    </button>`; }).join("");
+  $$("#locsHero .loc-h").forEach(b => b.onclick = () => elegirLocal(b.dataset.loc, true));
+}
+function pintarCabLocal(){
+  const l = localSel && locPor(localSel), chip = $("#chipLoc");
+  chip.classList.toggle("sin-local", !l);
+  $("#chipLocTxt").textContent = l ? l.nombre : "Elige local";
+  chip.setAttribute("aria-label", l ? `Tu local: ${l.nombre}. Cambiar de local` : "Elegir local");
+  $("#kNov").textContent = l ? `Novedades en ${l.nombre}` : "Novedades";
+  $("#locEstado").innerHTML = l
+    ? `<span class="est ${abiertoAhora() ? "" : "cerrado"}"><i></i>${estadoLocTxt()}</span><button type="button" class="btn negro" id="resAqui">Reservar mesa aquí</button><button type="button" class="enlace" id="cambiarLoc">Cambiar de local</button>`
+    : `<button type="button" class="btn negro" id="cambiarLoc">Elige tu local</button>`;
+  const ra = $("#resAqui"); if (ra) ra.onclick = () => reservarEn(localSel);
+  $("#cambiarLoc").onclick = irAElegir;
+}
+function irAElegir(){ $("#inicio .elegir").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"center" }); }
+function elegirLocal(id, saltar){
+  const l = locPor(id); if (!l) return;
+  localSel = id; guarda("local", id);
+  localMapa = id;
+  if (R.local !== id){ R.local = id; R.hora = null; }
+  pintarOpLoc(); if (paso === 0) ir(1); else actualizar();
+  const s = $("#selLoc"); if (s) s.value = id;
+  pintarLocsHero(); pintarCabLocal(); pintarCarta(); pintarLocales();
+  if (saltar) $("#novedades").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+}
+$("#chipLoc").onclick = irAElegir;
+
+// «El más cercano»: coordenadas aproximadas de cada local (NEGOCIO.geo); no se guarda ni se envía nada
+$("#masCerca").onclick = () => {
+  const b = $("#masCerca");
+  if (!navigator.geolocation) return toast("Tu navegador no deja saber dónde estás: elige tu local");
+  b.disabled = true;
+  navigator.geolocation.getCurrentPosition(pos => {
+    b.disabled = false;
+    const { latitude:a, longitude:o } = pos.coords;
+    const d = ([x, y]) => Math.hypot(x - a, (y - o) * Math.cos(a * Math.PI / 180));
+    const id = NEGOCIO.locales.map(l => l.id).filter(id => NEGOCIO.geo?.[id]).sort((p, q) => d(NEGOCIO.geo[p]) - d(NEGOCIO.geo[q]))[0];
+    if (!id) return;
+    elegirLocal(id, true); toast(`Te pilla más cerca ${locPor(id).nombre}`);
+  }, () => { b.disabled = false; toast("No hemos podido saber dónde estás: elige tu local"); }, { timeout:8000, maximumAge:600000 });
 };
-let grupoHero = "Más pedidas", ordenHero = [], tHero;
-Object.keys(grupos).forEach((g,i) => {
-  const b = document.createElement("button"); b.role="tab"; b.textContent=g; b.setAttribute("aria-selected", i===0);
-  b.onclick = () => { grupoHero=g; $$("#pestanasHero button").forEach(x=>x.setAttribute("aria-selected", x===b)); montarHero(); };
-  $("#pestanasHero").appendChild(b);
-});
-function montarHero(){
-  const items = grupos[grupoHero]().slice(0,3);
-  ordenHero = [0,1,2];
-  $("#abanico").innerHTML = items.map((p,k) => `
-    <div class="carta3d p${k}" data-id="${p.id}" role="button" tabindex="0" aria-label="${esc(p.n)}, ${euro(p.p)}. Ver la ficha">
-      ${p.sello ? `<span class="sello-c">${p.sello}</span>`:""}
-      <span class="foto-c">${dibujo(p)}</span>
-      <span class="nom">${esc(p.n)}</span><span class="pre">${euro(p.p)}</span>
-    </div>`).join("");
-  $$(".carta3d").forEach(c => {
-    c.addEventListener("click", () => c.classList.contains("p1") ? abrirFicha(c.dataset.id, items.map(x => x.id)) : girarHero(c.classList.contains("p0") ? -1 : 1));
-    c.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); c.click(); }});
-  });
-  reiniciarAuto();
+
+/* ------------------ novedades, platos estrella y combos ------------------ */
+const ahorroDe = p => Math.round(((p.incluye || []).reduce((s, id) => s + (NEGOCIO.carta.find(x => x.id === id)?.p || 0), 0) - p.p) * 100) / 100;
+function pintarDestacados(){
+  const nuevas = NEGOCIO.carta.filter(p => p.nueva), nv = nuevas[0];
+  const est = NEGOCIO.carta.filter(p => p.top && p.cat !== "Combos").slice(0, 4);
+  const lista = [nv.id, ...nuevas.slice(1).map(p => p.id), ...est.map(p => p.id)];
+  $("#novedad").innerHTML = `
+    <div class="nov-foto">${fotoHTML(nv, "(max-width:900px) 92vw, 680px", true)}<span class="tag-n">✦ Nuevo</span></div>
+    <div class="nov-txt"><h3>${esc(nv.n)}</h3><p>${esc(nv.d)}</p>
+      <div class="nov-pie"><span class="pr">${euro(nv.p)}</span><button type="button" class="btn" data-anadir-n="${nv.id}">Añadir al pedido</button><button type="button" class="btn borde" data-ver="${nv.id}">Ver qué lleva</button></div>
+      ${nuevas.length > 1 ? `<p class="tambien">También nueva: ${nuevas.slice(1).map(p => `<button type="button" data-ver="${p.id}">${esc(p.n)}</button>`).join(", ")}</p>` : ""}
+    </div>`;
+  $("#estrellas").innerHTML = `<p class="est-tit">Los platos estrella</p>` + est.map(p => `
+    <button type="button" class="estrella-c" data-ver="${p.id}">${fotoHTML(p, "(max-width:620px) 45vw, 240px")}<span class="tag-e">${p.sello === "Campeona" ? "🏆 Campeona" : "★ Estrella"}</span><b>${esc(p.n)}</b><span class="pr">${euro(p.p)}</span></button>`).join("");
+  $$("#novedades [data-ver]").forEach(b => b.onclick = () => abrirFicha(b.dataset.ver, lista));
+  $$("#novedades [data-anadir-n]").forEach(b => b.onclick = () => anadir(b.dataset.anadirN, $("#novedad img")));
+  const cs = NEGOCIO.carta.filter(p => p.cat === "Combos");
+  $("#combosG").innerHTML = cs.map((p, i) => `
+    <article class="combo ${i === 0 ? "top" : ""}">
+      <span class="ahorro">Ahorras ${euro(ahorroDe(p))}</span>
+      <button type="button" class="combo-img" data-ver="${p.id}" aria-label="Ver ${esc(p.n)}">${fotoHTML(p, "(max-width:900px) 92vw, 420px")}</button>
+      <div class="combo-txt"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+        <div class="combo-pie"><span class="pr">${euro(p.p)}<s>${euro(p.p + ahorroDe(p))}</s></span><button type="button" class="btn ${i === 0 ? "" : "negro"}" data-anadir-c="${p.id}">Añadir</button></div></div>
+    </article>`).join("");
+  $$("#combosG [data-ver]").forEach(b => b.onclick = () => abrirFicha(b.dataset.ver, cs.map(p => p.id)));
+  $$("#combosG [data-anadir-c]").forEach(b => b.onclick = () => anadir(b.dataset.anadirC, b.closest(".combo").querySelector("img")));
 }
-function girarHero(dir){
-  const cs = $$(".carta3d");
-  ordenHero = ordenHero.map(p => (p - dir + 3) % 3);
-  cs.forEach((c,i) => { c.classList.remove("p0","p1","p2"); c.classList.add("p"+ordenHero[i]); });
-  reiniciarAuto();
+
+/* ------------------ Instagram y WhatsApp de cada local ------------------ */
+const dlgR = $("#dlgRedes");
+const ICO_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+const ICO_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+function abrirRedes(tipo){
+  const ig = tipo === "ig";
+  $("#rIco").className = "rd-ico " + tipo; $("#rIco").innerHTML = ig ? ICO_IG : ICO_WA;
+  $("#rTitulo").textContent = ig ? "Instagram de cada local" : "WhatsApp de cada local";
+  $("#rSub").textContent = ig ? "Platos del día, novedades y sorteos de tu Lion." : "Reservas, pedidos y dudas: te contestamos al momento.";
+  const orden = [...NEGOCIO.locales].sort((a, b) => (b.id === localSel) - (a.id === localSel));
+  $("#rLista").innerHTML = orden.map(l => {
+    const r = NEGOCIO.redes?.[l.id] || {}, f = fotoLoc(l.id);
+    const href = ig
+      ? (r.ig ? `https://www.instagram.com/${encodeURIComponent(r.ig)}/` : `https://www.google.com/search?q=${encodeURIComponent(`The Lion Burger ${l.nombre} ${l.ciudad} Instagram`)}`)
+      : `https://wa.me/${r.wa || NEGOCIO.whatsapp}?text=${encodeURIComponent(`Hola, escribo a The Lion Burger ${l.nombre}`)}`;
+    return `<li><a class="rd-item ${tipo}" href="${href}" target="_blank" rel="noopener">${f ? `<img src="${fotoSrc(f, 500)}" alt="" loading="lazy">` : ""}<span><b>${esc(l.nombre)}${l.id === localSel ? "<em>Tu local</em>" : ""}</b><small>${ig && r.ig ? "@" + esc(r.ig) : esc(l.ciudad)}</small></span><span class="rd-btn">${ig ? "Ver perfil" : "Escribir"}</span></a></li>`;
+  }).join("");
+  if (!dlgR.open) dlgR.showModal();
 }
-function reiniciarAuto(){ clearInterval(tHero); if (!reduce) tHero = setInterval(() => girarHero(1), 4200); }
-$("#abanico").addEventListener("mouseenter", () => clearInterval(tHero));
-$("#abanico").addEventListener("mouseleave", reiniciarAuto);
-montarHero();
+$("#rCerrar").onclick = () => dlgR.close();
+dlgR.addEventListener("click", e => { if (e.target === dlgR) dlgR.close(); });
+$("#fIg").onclick = () => abrirRedes("ig");
+$("#fWa").onclick = () => abrirRedes("wa");
+
+/* ------------------ food truck: la animación se ve una vez al llegar a ella ------------------ */
+const tv = $("#truckVideo");
+if (tv){
+  let visto = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !reduce && !visto){ visto = true; tv.play().catch(() => {}); }
+    else if (!e.isIntersecting) tv.pause();
+  }), { threshold:.45 }).observe(tv);
+  $("#truckPlay").onclick = () => { tv.currentTime = 0; tv.play().catch(() => {}); };
+  $("#truckWa").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent("Hola, quería presupuesto del food truck de The Lion Burger para un evento")}`;
+}
 
 /* ------------------ cinta ------------------ */
 const frases = ["Ruge","Muerde","Repite","Brasa","Carne madurada","Pan brioche","Manada"];
 $("#cinta").innerHTML = [...frases,...frases].map(f => `<span>${f}</span>`).join("");
 
-/* ------------------ antojos ------------------ */
-const ANTOJOS = [
-  ["Burgers","Burgers","Carne madurada a la brasa, simple, doble o como la armes.",'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 15h18M5 19h14a2 2 0 0 0 2-2H3a2 2 0 0 0 2 2z"/>'],
-  ["Para picar","Entrantes","Patatas cortadas a mano, alitas, nachos y tequeños.",'<path d="M7 9l-1-6M12 9V2M17 9l1-6"/><path d="M5 9h14l-2 12H7z"/>'],
-  ["Veggie","veg","Burger vegetal y entrantes sin carne, con el mismo cariño.",'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-9 17z"/><path d="M4 21c4-5 8-8 12-10"/>'],
-  ["Postres","Postres","Cookie caliente, tarta de queso del día y batidos.",'<path d="M4 12h16l-2 9H6z"/><path d="M7 12a5 5 0 0 1 10 0M12 3v4"/>'],
-  ["Para beber","Bebidas","Caña bien tirada, limonada casera y refrescos.",'<path d="M6 3h12l-2 18H8z"/><path d="M6 8h12"/>']
-];
-$("#listaAntojos").innerHTML = ANTOJOS.map(([t,c,d,ic]) => {
-  const n = c==="veg" ? NEGOCIO.carta.filter(p=>p.t.includes("veg")).length : NEGOCIO.carta.filter(p=>p.cat===c).length;
-  return `<button class="antojo" data-c="${c}"><span class="ic"><svg viewBox="0 0 24 24">${ic}</svg></span><h3>${t}</h3><p>${d}</p><small>${n} platos</small></button>`;
-}).join("");
-$$(".antojo").forEach(b => b.addEventListener("click", () => {
-  if (b.dataset.c==="veg"){ catActual="Todo"; filtros.clear(); filtros.add("veg"); }
-  else { catActual=b.dataset.c; filtros.delete("veg"); }
-  pintarCarta(); $("#carta").scrollIntoView({behavior: reduce?"auto":"smooth"});
-}));
+// Se pinta cuando ya está cargado todo el script (usa el horario y las reservas, definidos más abajo)
+queueMicrotask(() => {
+  pintarDestacados();
+  if (localSel) elegirLocal(localSel, false); else { pintarLocsHero(); pintarCabLocal(); }
+  setInterval(() => { pintarLocsHero(); pintarCabLocal(); }, 60000);
+});
 
-/* ------------------ carta ------------------ */
-const cats = ["Todo", ...new Set(NEGOCIO.carta.map(p=>p.cat))];
-let catActual = "Burgers", textoBusca = "";
+/* ------------------ carta, dividida por partes ------------------ */
+const ORDEN_CAT = ["Burgers","Combos","Entrantes","Postres","Bebidas"];
+const ICO_CAT = { Burgers:"3d-ico-burger", Combos:"3d-combo-kin", Entrantes:"3d-ico-patatas", Postres:"3d-ico-postre", Bebidas:"3d-ico-bebida" };
+const DESC_CAT = { Burgers:"Carne madurada a la brasa y pan brioche. Todas también sin gluten (+1 €).", Combos:"Burger, patatas y bebida, a mejor precio.", Entrantes:"Para picar mientras sale lo bueno.", Postres:"Hechos aquí, cada día.", Bebidas:"Caña bien tirada, limonada casera y refrescos." };
+const cats = ORDEN_CAT.filter(c => NEGOCIO.carta.some(p => p.cat === c));
+let catActual = "Todo", textoBusca = "";
 const filtros = new Set();
 let favs = new Set(lee("favs",[]));
-function pintarCarta(){
-  $("#tabs").innerHTML = cats.map(c => `<button role="tab" aria-selected="${c===catActual}" data-c="${c}">${c}<sup>${c==="Todo"?NEGOCIO.carta.length:NEGOCIO.carta.filter(p=>p.cat===c).length}</sup></button>`).join("");
-  $$("#tabs button").forEach(b => b.onclick = () => { catActual=b.dataset.c; pintarCarta(); });
-  $$("#filtros .filtro").forEach(b => b.setAttribute("aria-pressed", filtros.has(b.dataset.f)));
-  const q = textoBusca.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
-  const lista = NEGOCIO.carta.filter(p =>
-    (catActual==="Todo" || p.cat===catActual) &&
-    [...filtros].every(f => f==="fav" ? favs.has(p.id) : p.t.includes(f)) &&
-    (!q || (p.n+" "+p.d+" "+p.t.map(t=>etqTxt[t]).join(" ")).toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"").includes(q))
-  );
-  $("#estadoCarta").textContent = q ? `${lista.length} resultado${lista.length===1?"":"s"} para «${textoBusca}»` : "";
-  listaVisible = lista.map(p => p.id);
-  $("#rejilla").innerHTML = lista.length ? lista.map((p,i) => `
-    <article class="prod" style="--n:${i}">
+const slugCat = c => "c-" + c.toLowerCase();
+const norm = s => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+function sellosDe(p){
+  const s = [];
+  if (p.sello === "Campeona") s.push(`<span class="sello campeona">🏆 Campeona</span>`);
+  if (p.nueva) s.push(`<span class="sello nuevo">✦ Nuevo</span>`);
+  if (p.top && p.cat !== "Combos" && p.sello !== "Campeona") s.push(`<span class="sello estrella">★ Estrella</span>`);
+  if (p.cat === "Combos") s.push(`<span class="sello combo">Ahorras ${euro(ahorroDe(p))}</span>`);
+  return s.length ? `<span class="sellos">${s.join("")}</span>` : "";
+}
+const tarjeta = (p, i) => `
+    <article class="prod ${p.cat === "Combos" ? "es-combo" : ""}" style="--n:${i}">
       <div class="img">
         <button type="button" class="ver-foto" data-ver="${p.id}" aria-label="Ver ${esc(p.n)} en grande">${FOTOS[p.id] ? fotoHTML(p) : dibujoSVG(p)}</button>
-        ${p.sello ? `<span class="sello ${p.nueva?"nuevo":""}">${p.nueva?"✦ ":""}${p.sello}</span>` : ""}
+        ${sellosDe(p)}
         <button class="fav" data-id="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Guardar ${esc(p.n)} en favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
         <span class="precio-f">${euro(p.p)}</span>${p.kcal ? `<span class="kcal-f">${p.kcal} kcal</span>` : ""}
       </div>
       <div class="cuerpo">
-        <span class="cat">${p.cat}${p.compartir ? " · Para compartir" : ""}</span>
         <h3><button type="button" data-ver="${p.id}">${esc(p.n)}</button></h3>
         <p>${esc(p.d)}</p>
-        <div class="etq">${p.t.map(t=>`<span class="${t}">${etqTxt[t]}</span>`).join("")}</div>
+        <div class="etq">${p.t.map(t => `<span class="${t}">${etqTxt[t]}</span>`).join("")}${p.compartir ? `<span class="comp">Para compartir</span>` : ""}</div>
         <div class="acc-p"><button type="button" class="btn ver" data-ver="${p.id}">Ver</button><button class="btn negro" data-anadir="${p.id}">Añadir</button></div>
       </div>
-    </article>`).join("")
-    : `<div class="vacio"><p>No hay platos con esos filtros${q?` ni con «${esc(textoBusca)}»`:""}.</p><button class="btn negro" id="quitarF">Quitar filtros</button></div>`;
-  $$("#rejilla [data-ver]").forEach(b => b.onclick = () => abrirFicha(b.dataset.ver, listaVisible));
-  $$(".fav").forEach(b => b.onclick = () => { const id=b.dataset.id; favs.has(id)?favs.delete(id):favs.add(id); guarda("favs",[...favs]); b.setAttribute("aria-pressed",favs.has(id)); if (filtros.has("fav")) pintarCarta(); toast(favs.has(id)?"Guardado en favoritos":"Quitado de favoritos"); });
-  $$("[data-anadir]").forEach(b => b.onclick = () => { anadir(b.dataset.anadir, b.closest(".prod").querySelector(".img img, .img svg")); b.classList.add("ok"); b.textContent="Añadido ✓"; setTimeout(()=>{ b.classList.remove("ok"); b.textContent="Añadir"; },1400); });
-  const qf = $("#quitarF"); if (qf) qf.onclick = () => { filtros.clear(); textoBusca=""; $("#busca").value=""; catActual="Todo"; pintarCarta(); };
+    </article>`;
+function pintarCarta(){
+  const l = typeof localSel !== "undefined" && localSel && NEGOCIO.locales.find(x => x.id === localSel);
+  $("#tCarta").textContent = l ? `La carta de ${l.nombre}` : "La carta";
+  $("#kCarta").textContent = l ? `Carta · ${l.ciudad}` : "La carta";
+  $$("#filtros .filtro").forEach(b => b.setAttribute("aria-pressed", filtros.has(b.dataset.f)));
+  const q = norm(textoBusca);
+  const pasa = p => [...filtros].every(f => f === "fav" ? favs.has(p.id) : p.t.includes(f)) && (!q || norm(p.n + " " + p.d + " " + p.t.map(t => etqTxt[t]).join(" ")).includes(q));
+  const grupos = cats.map(c => [c, NEGOCIO.carta.filter(p => p.cat === c && pasa(p))]);
+  const total = grupos.reduce((s, [, ls]) => s + ls.length, 0);
+  listaVisible = grupos.flatMap(([, ls]) => ls.map(p => p.id));
+  $("#saltos").innerHTML = grupos.map(([c, ls]) => `<a href="#${slugCat(c)}" class="${ls.length ? "" : "sin-platos"}" data-salto="${c}">${c}<sup>${ls.length}</sup></a>`).join("");
+  $("#estadoCarta").innerHTML = (q || filtros.size) ? `${total} plato${total === 1 ? "" : "s"}${q ? ` para «${esc(textoBusca)}»` : ""} · <button type="button" id="quitarF2">Quitar filtros</button>` : "";
+  let i = 0;
+  $("#bloquesCarta").innerHTML = total ? grupos.filter(([, ls]) => ls.length).map(([c, ls]) => `
+    <section class="bloque-c" id="${slugCat(c)}" aria-labelledby="${slugCat(c)}-t">
+      <header class="bloque-cab"><img class="ico3d" src="${fotoSrc(ICO_CAT[c], 500)}" alt="" loading="lazy"><div><h3 id="${slugCat(c)}-t">${c}</h3><p>${DESC_CAT[c] || ""}</p></div><span class="cuantos">${ls.length} ${ls.length === 1 ? "plato" : "platos"}</span></header>
+      <div class="rejilla">${ls.map(p => tarjeta(p, i++)).join("")}</div>
+    </section>`).join("")
+    : `<div class="vacio"><p>No hay platos con esos filtros${q ? ` ni con «${esc(textoBusca)}»` : ""}.</p><button class="btn negro" id="quitarF">Quitar filtros</button></div>`;
+  $$("#bloquesCarta [data-ver]").forEach(b => b.onclick = () => abrirFicha(b.dataset.ver, listaVisible));
+  $$("#bloquesCarta .fav").forEach(b => b.onclick = () => { const id = b.dataset.id; favs.has(id) ? favs.delete(id) : favs.add(id); guarda("favs", [...favs]); b.setAttribute("aria-pressed", favs.has(id)); if (filtros.has("fav")) pintarCarta(); toast(favs.has(id) ? "Guardado en favoritos" : "Quitado de favoritos"); });
+  $$("#bloquesCarta [data-anadir]").forEach(b => b.onclick = () => { anadir(b.dataset.anadir, b.closest(".prod").querySelector(".img img, .img svg")); b.classList.add("ok"); b.textContent = "Añadido ✓"; setTimeout(() => { b.classList.remove("ok"); b.textContent = "Añadir"; }, 1400); });
+  [$("#quitarF"), $("#quitarF2")].forEach(qf => { if (qf) qf.onclick = () => { filtros.clear(); textoBusca = ""; $("#busca").value = ""; pintarCarta(); }; });
+  $$("#saltos a").forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(slugCat(a.dataset.salto)); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  espiarCarta();
 }
-$$("#filtros .filtro").forEach(b => b.addEventListener("click", () => { const f=b.dataset.f; filtros.has(f)?filtros.delete(f):filtros.add(f); pintarCarta(); }));
+let obsCarta;
+function espiarCarta(){
+  if (obsCarta) obsCarta.disconnect();
+  obsCarta = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#saltos a").forEach(a => a.classList.toggle("activo", slugCat(a.dataset.salto) === e.target.id)); }), { rootMargin:"-35% 0px -60% 0px" });
+  $$(".bloque-c").forEach(b => obsCarta.observe(b));
+}
+$$("#filtros .filtro").forEach(b => b.addEventListener("click", () => { const f = b.dataset.f; filtros.has(f) ? filtros.delete(f) : filtros.add(f); pintarCarta(); }));
 pintarCarta();
 
 /* ------------------ buscador con sugerencias ------------------ */
@@ -1758,7 +2097,6 @@ function reservarEn(id){
 $("#verMapa").onclick = () => { mapaOk = true; pintarLocales(); };
 pintarLocales();
 setInterval(pintarLocales, 60000);
-$("#fWa").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent("Hola, quería información de The Lion Burger")}`;
 
 /* ------------------ reservas ------------------ */
 const R = { local:null, personas:2, fecha:null, hora:null, zona:"Sala", ocasion:"" };
