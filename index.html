@@ -35,7 +35,7 @@ button{cursor:pointer;background:none;border:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1,h2,h3,.t{font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
 h2{font-size:clamp(46px,6vw,78px)}
-.kicker{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.kicker{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:10px;text-wrap:balance}
 .claro .kicker{color:#B57E00}
 .intro{color:var(--suave);font-size:18px;max-width:58ch;margin-top:14px}
 .oscuro .intro{color:#B9AE9E}
@@ -1008,7 +1008,7 @@ dialog{margin:auto}
   .nov-txt{padding:0 18px 20px}
 }
 @media (max-width:440px){.chip-loc{display:none}}
-@media (max-width:620px){.hero-3d{display:none}.hero-loc .lead{font-size:16px;margin:12px 0 14px}.premio-3d{padding:6px 12px 6px 6px}.premio-3d img{width:46px;height:46px}.premio-3d p{font-size:13px}.elegir{padding-top:6px}.elegir-cab{flex-wrap:nowrap;align-items:center}.elegir-cab .t{font-size:30px}.cerca{padding:8px 12px;font-size:13.5px;white-space:nowrap}}
+@media (max-width:620px){.hero-3d{display:none}.hero-loc .lead{font-size:16px;margin:12px 0 14px}.premio-3d{padding:6px 12px 6px 6px}.premio-3d img{width:46px;height:46px}.premio-3d{margin-bottom:26px}.hero-loc .kicker{letter-spacing:.12em;font-size:12px}.premio-3d p{font-size:13px}.elegir{padding-top:6px}.elegir-cab{flex-wrap:nowrap;align-items:center}.elegir-cab .t{font-size:30px}.cerca{padding:8px 12px;font-size:13.5px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){
   .hero-fondo img,.flota3d,.sombra3d,.tag-n{animation:none}
 }
@@ -1034,7 +1034,7 @@ dialog{margin:auto}
     </a>
     <div class="buscador" role="search">
       <label class="sr" for="busca">Buscar en la carta</label>
-      <input id="busca" type="search" placeholder="Busca en la carta: bacon, trufa, sin gluten…" autocomplete="off" aria-controls="sugerencias" aria-expanded="false">
+      <input id="busca" type="search" placeholder="Busca: bacon, trufa, sin gluten…" aria-label="Buscar en la carta" autocomplete="off" aria-controls="sugerencias" aria-expanded="false">
       <button type="button" id="buscaBtn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <div class="sugerencias" id="sugerencias" role="listbox"></div>
     </div>
@@ -1152,7 +1152,7 @@ dialog{margin:auto}
       <ul class="ventajas">
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Al momento</b><span>Ves las horas libres de verdad, sin llamar ni esperar.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-4.5-5.7"/></svg></span><div><b>Grupos de hasta 12</b><span>Para más, escríbenos y montamos una mesa larga.</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span><div><b>¿Celebráis algo?</b><span>Avísanos y la vela del postre corre de nuestra cuenta.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span><div><b>¿Celebráis algo?</b><span>Ponlo en la nota de la reserva y el restaurante te confirma qué puede preparar.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></span><div><b>Cancela gratis</b><span>Desde «Mi reserva», arriba del todo, cuando quieras.</span></div></li>
       </ul>
     </div>
