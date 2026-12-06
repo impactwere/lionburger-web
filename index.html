@@ -35,7 +35,7 @@ button{cursor:pointer;background:none;border:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1,h2,h3,.t{font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
 h2{font-size:clamp(46px,6vw,78px)}
-.kicker{display:block;font-size:12.5px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.kicker{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
 .claro .kicker{color:#B57E00}
 .intro{color:var(--suave);font-size:18px;max-width:58ch;margin-top:14px}
 .oscuro .intro{color:#B9AE9E}
@@ -124,10 +124,14 @@ h2{font-size:clamp(46px,6vw,78px)}
 #principal.entra>:not([hidden]){animation:pantallaEntra .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pantallaEntra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sig-pant{background:var(--tinta);color:#fff;border-top:1px solid #2a2117}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+.claro :focus-visible,.destacados :focus-visible,.combos :focus-visible,.capa :focus-visible{outline-color:var(--tinta)}
 .sig-pant .env{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;padding-bottom:26px;flex-wrap:wrap}
 .sig-pant a{color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:2px}
 .sig-pant a small{font-size:13px;color:#b9a98f;font-weight:600}
-.sig-pant a b{font-family:var(--disp, inherit);font-size:clamp(26px,3.2vw,40px);text-transform:uppercase;line-height:1;transition:color .2s}
+.sig-pant a b{font-family:var(--f-titulo);font-weight:400;letter-spacing:.02em;font-size:clamp(30px,3.6vw,48px);text-transform:uppercase;line-height:1;transition:color .2s,transform .25s cubic-bezier(.2,.9,.2,1)}
+.sig-pant .sig:hover b{transform:translateX(6px)}
+.sig-pant .ant:hover b{transform:translateX(-6px)}
 .sig-pant a:hover b{color:var(--oro)}
 .sig-pant .sig{text-align:right;align-items:flex-end}
 .sig-pant .sig b::after{content:" →"}
@@ -252,6 +256,20 @@ h2{font-size:clamp(46px,6vw,78px)}
 .taller .marca-agua{right:-40px;top:-70px}
 .lienzo{position:sticky;top:calc(var(--cab) + 30px);border-radius:var(--radio-g);background:radial-gradient(circle at 50% 55%,rgba(245,179,1,.25),transparent 60%),linear-gradient(160deg,#241b12,#100c08);border:1px solid #3a2e20;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .lienzo svg{width:88%}
+/* capas 3D apiladas (img/taller/*.webp, mismo encuadre ortográfico: cada capa sube su altura acumulada) */
+.porconf{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(245,179,1,.14);color:#8a6200;vertical-align:1px}
+.vacio-3d{display:block;margin:0 auto 6px;width:170px;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent);filter:drop-shadow(0 14px 16px rgba(0,0,0,.18));animation:flota3d 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.vacio-3d{animation:none}}
+.pila{position:absolute;left:10%;right:10%;top:3%;aspect-ratio:4/3;display:none}
+.lienzo.con-3d .pila{display:block}
+.lienzo.con-3d svg{display:none}
+.pila img{position:absolute;left:0;top:0;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.pila img.cae{animation:capaCae .55s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes capaCae{from{opacity:0;translate:0 -140px}to{opacity:1;translate:0 0}}
+.pila img.s-chipotle{filter:hue-rotate(-14deg) saturate(1.3) brightness(.8)}
+.pila img.s-trufa{filter:saturate(.25) brightness(1.35) sepia(.35)}
+.pila img.s-bbq{filter:saturate(.9) brightness(.42) sepia(.4)}
+@media (prefers-reduced-motion:reduce){.pila img{transition:none}.pila img.cae{animation:none}}
 .lienzo .plato{position:absolute;bottom:9%;left:12%;right:12%;height:28px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
 .lienzo .total{position:absolute;left:20px;bottom:18px;font-family:var(--f-titulo);font-size:54px;line-height:1;color:var(--oro)}
 .lienzo .total small{display:block;font-family:var(--f-texto);font-size:13px;color:#B9AE9E;font-weight:600}
@@ -307,7 +325,9 @@ h2{font-size:clamp(46px,6vw,78px)}
 .loc .estrella{color:#B57E00;font-weight:800}
 .mapa{position:relative;border-radius:16px;overflow:hidden;background:var(--crema);border:1px solid var(--linea);min-height:470px}
 .mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mapa .consent{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:repeating-linear-gradient(45deg,#efe5d2 0 14px,#f4ebdb 14px 28px)}
+.mapa .consent{position:absolute;inset:0;display:grid;place-items:end center;text-align:center;padding:24px;background:#F3EBDC}
+.mapa .plano{position:absolute;inset:0;width:100%;height:100%}
+.mapa .aviso-mapa{position:relative;background:rgba(255,251,242,.94);border:1px solid var(--linea);border-radius:14px;padding:16px 20px;box-shadow:0 14px 30px -18px rgba(0,0,0,.4);backdrop-filter:blur(4px)}
 .mapa .consent p{font-size:14px;color:var(--suave);margin-bottom:12px}
 .ficha-mapa{position:absolute;left:14px;right:14px;bottom:14px;background:var(--tinta);color:#fff;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;z-index:2}
 .ficha-mapa b{font-family:var(--f-titulo);font-weight:400;font-size:26px;letter-spacing:.02em}
@@ -456,6 +476,7 @@ h2{font-size:clamp(46px,6vw,78px)}
 
 /* Flotantes */
 .flot{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;gap:10px;align-items:center}
+@media (max-width:700px){footer.pie{padding-bottom:84px}.flot{right:12px;bottom:12px}}
 .flot a,.flot button{height:50px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;font-weight:800;color:#fff;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.18);transition:transform .2s}
 .flot a:hover,.flot button:hover{transform:translateY(-3px)}
 .flot svg{width:20px;height:20px}
@@ -601,7 +622,7 @@ img.foto{width:100%;height:100%;object-fit:cover;display:block}
 /* ---- fondos: papel con grano y brasas de luz; las secciones oscuras, carbón con ascuas ---- */
 .claro{background:radial-gradient(1100px 520px at 92% -8%,rgba(245,179,1,.14),transparent 62%),radial-gradient(900px 520px at -8% 108%,rgba(224,48,30,.07),transparent 60%),var(--grano),var(--papel)}
 .capa{background:radial-gradient(1000px 560px at 6% -10%,rgba(245,179,1,.18),transparent 60%),radial-gradient(800px 500px at 104% 100%,rgba(196,42,26,.09),transparent 60%),var(--grano),var(--crema)}
-.oscuro{background:radial-gradient(1000px 640px at 100% 0%,rgba(245,179,1,.11),transparent 60%),radial-gradient(900px 640px at 0% 100%,rgba(224,48,30,.14),transparent 62%),var(--grano-c),var(--tinta)}
+.oscuro{background:radial-gradient(1000px 640px at 100% 0%,rgba(245,179,1,.11),transparent 60%),linear-gradient(180deg,var(--tinta) 0%,rgba(14,11,8,.93) 45%,rgba(14,11,8,.7) 100%),var(--grano-c),url(img/3d-fondo-brasa-960.webp) center bottom/cover no-repeat,var(--tinta)}
 .hero{background:radial-gradient(1200px 700px at 78% 40%,rgba(245,179,1,.10),transparent 60%),var(--grano-c),var(--tinta)}
 .reservas{background:linear-gradient(90deg,rgba(14,11,8,.97) 0%,rgba(14,11,8,.92) 42%,rgba(14,11,8,.62) 100%),url(img/photo-f36666747.webp) center 70%/cover no-repeat,var(--tinta)}
 .manif{background:linear-gradient(90deg,#120d08 28%,rgba(18,13,8,.86) 52%,rgba(18,13,8,.25) 100%),url(img/photo-f193290676.webp) right center/cover no-repeat,#15110C}
@@ -772,7 +793,7 @@ dialog{margin:auto}
 .hero-loc{padding:30px 0 0;isolation:isolate}
 .hero-loc::before,.hero-loc::after{display:none}
 .hero-fondo{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero-fondo img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(1.15) contrast(1.05);transform:scale(1.06);animation:respira 18s ease-in-out infinite alternate}
+.hero-fondo img{width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.8;filter:saturate(1.15) contrast(1.05);transform:scale(1.06);animation:respira 18s ease-in-out infinite alternate}
 .hero-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tinta) 8%,rgba(14,11,8,.78) 45%,rgba(14,11,8,.35) 100%),linear-gradient(0deg,var(--tinta) 4%,rgba(14,11,8,0) 45%)}
 @keyframes respira{to{transform:scale(1.14) translate(-1.5%,1%)}}
 .hero-g2{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
@@ -791,7 +812,7 @@ dialog{margin:auto}
 @keyframes flota3d{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
 @keyframes sombra3d{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
 @keyframes entra3d{from{opacity:0;transform:translateY(60px) scale(.85) rotate(-8deg)}}
-.elegir{position:relative;padding:0 0 54px}
+.elegir{position:relative;padding:34px 0 54px}
 .elegir-cab{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .elegir-cab .t{font-size:clamp(34px,3.6vw,48px);color:#fff}
 .cerca{color:#fff;padding:10px 18px;font-size:15px}
@@ -813,7 +834,7 @@ dialog{margin:auto}
 /* novedades y estrellas */
 .destacados{background:radial-gradient(90% 70% at 100% 0%,#FFE7A8 0%,rgba(255,231,168,0) 60%),linear-gradient(180deg,#FFFBF2,#F7EEDC);overflow:hidden}
 .ingr{position:absolute;pointer-events:none;user-select:none;z-index:0}
-.ingr-a{width:min(760px,60vw);right:-150px;top:-60px;opacity:.95;transform:rotate(8deg)}
+.ingr-a{width:min(820px,62vw);right:-210px;top:-150px;opacity:.6;transform:rotate(8deg);filter:blur(1.5px) saturate(1.1);-webkit-mask-image:radial-gradient(70% 70% at 75% 30%,#000 35%,transparent 80%);mask-image:radial-gradient(70% 70% at 75% 30%,#000 35%,transparent 80%)}
 .destacados .env{position:relative;z-index:1}
 .destacados .kicker{color:#B57E00}
 .loc-estado{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -900,6 +921,8 @@ dialog{margin:auto}
 .truck{background:radial-gradient(80% 90% at 75% 40%,#3A2610 0%,#120D08 62%);color:#fff;overflow:hidden}
 .truck-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
 .truck-g>*{min-width:0}
+.truck-txt{grid-row:span 2}
+@media (max-width:900px){.truck-txt{grid-row:auto}}
 .truck .intro{color:#CFC5B5}
 .truck-datos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 28px}
 .truck-datos li{border-top:2px solid var(--oro);padding-top:10px}
@@ -910,10 +933,32 @@ dialog{margin:auto}
 .truck-video .play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(14,11,8,.7);backdrop-filter:blur(6px);color:var(--oro);display:grid;place-items:center;border:1px solid rgba(245,179,1,.5);transition:transform .2s,background .2s}
 .truck-video .play:hover{transform:scale(1.08);background:var(--oro);color:var(--tinta)}
 .truck-video .play svg{width:20px}
+.truck-avance{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.truck-avance i{display:block;height:100%;width:0;background:var(--oro);transition:width .25s linear}
+.truck-caps{grid-column:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.truck-caps button{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(245,179,1,.25);background:#120D08;padding:0;cursor:pointer;aspect-ratio:16/9;transition:transform .2s,border-color .2s}
+.truck-caps button:hover{transform:translateY(-2px);border-color:var(--oro)}
+.truck-caps button.activo{border-color:var(--oro);box-shadow:0 0 0 2px var(--oro)}
+.truck-caps img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.truck-caps button:hover img{transform:scale(1.04)}
+.truck-caps span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:12.5px;font-weight:800;color:#fff;text-align:left;background:linear-gradient(0deg,rgba(14,11,8,.9),transparent)}
+@media (max-width:900px){.truck-caps{grid-column:auto}}
 
 /* redes de cada local */
 .flot button.f-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);color:#fff}
 .flot button.f-wa{background:#25D366;color:#fff}
+/* contacto plegado: un botón abre locales, Instagram y WhatsApp en columna; así no tapan el contenido */
+.flot{align-items:flex-end}
+.flot-mas{position:absolute;right:0;bottom:62px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.flot-mas>*{opacity:0;transform:translateY(12px) scale(.9);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.2,1)}
+.flot.abierto .flot-mas{pointer-events:auto}
+.flot.abierto .flot-mas>*{opacity:1;transform:none}
+.flot.abierto .flot-mas>:nth-child(2){transition-delay:.04s}
+.flot.abierto .flot-mas>:nth-child(1){transition-delay:.08s}
+.flot .f-mas{width:50px;padding:0;justify-content:center;background:var(--oro);color:var(--tinta);border-color:rgba(14,11,8,.25)}
+.flot .f-mas .cerrar,.flot.abierto .f-mas svg:first-child{display:none}
+.flot.abierto .f-mas .cerrar{display:block}
+.flot a:focus-visible,.flot button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 .dlg-redes{margin:auto;width:min(520px,94vw);border:0;border-radius:24px;padding:0;background:var(--papel);color:var(--tinta);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden}
 .dlg-redes[open]{animation:dlgEntra .35s cubic-bezier(.2,.9,.2,1)}
 .dlg-redes::backdrop{background:rgba(14,11,8,.6);backdrop-filter:blur(4px)}
@@ -948,7 +993,7 @@ dialog{margin:auto}
   .hero-3d{min-height:0;order:-1;max-width:340px;margin:0 auto -10px}
   .dest-g,.truck-g{grid-template-columns:1fr}
   .combos-g{grid-template-columns:1fr}
-  .ingr-a{width:520px;right:-220px;top:-40px;opacity:.5}
+  .ingr-a{width:520px;right:-240px;top:-90px;opacity:.35}
 }
 @media (max-width:620px){
   .locs-h{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
@@ -1018,7 +1063,7 @@ dialog{margin:auto}
 
 <!-- ============ PORTADA: ELIGE TU LOCAL ============ -->
 <section class="hero hero-loc" id="inicio">
-  <div class="hero-fondo" aria-hidden="true"><img src="img/photo-f36666747.webp" alt="" fetchpriority="high"></div>
+  <div class="hero-fondo" aria-hidden="true"><img src="img/3d-fondo-brasa.webp" srcset="img/3d-fondo-brasa-960.webp 960w, img/3d-fondo-brasa.webp 1920w" sizes="100vw" alt="" fetchpriority="high"></div>
   <div class="env hero-g2">
     <div class="hero-txt">
       <span class="kicker">Hamburguesas a la brasa · 4 locales</span>
@@ -1092,7 +1137,7 @@ dialog{margin:auto}
     </div>
     <p class="estado-carta" id="estadoCarta" aria-live="polite"></p>
     <div id="bloquesCarta"></div>
-    <p class="nota">Precios con IVA incluido. Todos los platos pueden contener trazas de alérgenos: pregúntanos y te decimos qué lleva cada uno. Las burgers sin gluten se preparan en plancha separada.</p>
+    <p class="nota">Precios con IVA incluido. Todos los platos pueden contener trazas de alérgenos: pregúntanos y te decimos qué lleva cada uno. Todas las burgers se pueden pedir con pan sin gluten.</p>
   </div>
 </section>
 
@@ -1177,6 +1222,7 @@ dialog{margin:auto}
     <div class="lienzo" aria-live="polite">
       <span class="nombre-b" id="nombreB">Tu burger</span>
       <svg id="svgTaller" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <div class="pila" id="pila" aria-hidden="true"></div>
       <span class="plato"></span>
       <span class="total"><small>Precio</small><span id="precioB">10 €</span></span>
       <span class="kcal"><b id="kcalB">0</b>kcal aprox.</span>
@@ -1215,6 +1261,12 @@ dialog{margin:auto}
         <source src="img/foodtruck.mp4" type="video/mp4">
       </video>
       <button type="button" class="play" id="truckPlay" aria-label="Volver a ver la animación"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="truck-avance" aria-hidden="true"><i id="truckBarra"></i></div>
+    </div>
+    <div class="truck-caps" role="group" aria-label="Momentos de la animación">
+      <button type="button" data-t="0.8"><img src="img/truck-cap-1.webp" alt="" loading="lazy"><span>Llega de noche</span></button>
+      <button type="button" data-t="3.6"><img src="img/truck-cap-2.webp" alt="" loading="lazy"><span>Abre la cocina</span></button>
+      <button type="button" data-t="7.9"><img src="img/truck-cap-3.webp" alt="" loading="lazy"><span>Sale la campeona</span></button>
     </div>
   </div>
 </section>
@@ -1227,7 +1279,21 @@ dialog{margin:auto}
     <div class="loc-g">
       <div class="lista-loc" id="listaLoc"></div>
       <div class="mapa" id="mapa">
-        <div class="consent" id="consentMapa"><div><p>El mapa lo muestra Google, que usa sus propias cookies.</p><button class="btn negro" id="verMapa">Ver el mapa</button></div></div>
+        <div class="consent" id="consentMapa"><svg class="plano" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect width="600" height="600" fill="#F3EBDC"/>
+          <g stroke="#E4D8C2" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-20 520 L620 140"/><path d="M60 620 L380 -20"/><path d="M-20 300 L620 360"/><path d="M220 620 L620 240"/></g>
+          <g stroke="#EADFCB" stroke-width="4" fill="none"><path d="M0 80h600M0 200h600M0 440h600M120 0v600M300 0v600M470 0v600M0 560L600 0"/></g>
+          <path d="M-20 600 C120 480 180 470 260 400 S420 260 470 200 S560 120 620 60" stroke="#BFD6DC" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="150" cy="150" rx="70" ry="42" fill="#DCE6C8"/><ellipse cx="420" cy="470" rx="80" ry="46" fill="#DCE6C8"/>
+          <path d="M-20 470 L620 110" stroke="#F5B301" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none" opacity=".8"/>
+          <g font-family="Archivo,system-ui,sans-serif" font-weight="800" font-size="15" fill="#2a2018">
+            <g transform="translate(500 120)"><circle r="13" fill="#F5B301" stroke="#0E0B08" stroke-width="3"/><circle r="4" fill="#0E0B08"/><text x="-22" y="5" text-anchor="end">Prado Taracena</text></g>
+            <g transform="translate(455 175)"><circle r="13" fill="#F5B301" stroke="#0E0B08" stroke-width="3"/><circle r="4" fill="#0E0B08"/><text x="20" y="28">Lion Gourmet</text></g>
+            <g transform="translate(300 290)"><circle r="13" fill="#F5B301" stroke="#0E0B08" stroke-width="3"/><circle r="4" fill="#0E0B08"/><text x="22" y="5">Azuqueca</text></g>
+            <g transform="translate(110 430)"><circle r="13" fill="#F5B301" stroke="#0E0B08" stroke-width="3"/><circle r="4" fill="#0E0B08"/><text x="22" y="5">Alcalá</text></g>
+          </g>
+          <text x="560" y="40" text-anchor="end" font-family="Archivo,system-ui,sans-serif" font-size="12" font-weight="700" fill="#9A8A70" letter-spacing="2">CORREDOR DEL HENARES</text>
+        </svg><div class="aviso-mapa"><p>El mapa lo muestra Google, que usa sus propias cookies.</p><button class="btn negro" id="verMapa">Ver el mapa</button></div></div>
         <div class="ficha-mapa"><b id="fichaNom"></b><div class="acc"><a class="btn borde" id="fichaTel" href="#" style="color:#fff">Llamar</a><a class="btn" id="fichaRuta" target="_blank" rel="noopener">Cómo llegar</a></div></div>
       </div>
     </div>
@@ -1282,9 +1348,12 @@ dialog{margin:auto}
 
 <!-- Flotantes -->
 <div class="flot">
+  <div class="flot-mas" id="flotMas">
   <a class="f-loc" href="#locales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="txt">Locales</span></a>
   <button type="button" class="f-ig" id="fIg" aria-label="Instagram de cada local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span class="txt">Lion</span></button>
   <button type="button" class="f-wa" id="fWa" aria-label="WhatsApp de cada local"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></button>
+  </div>
+  <button type="button" class="f-mas" id="fMas" aria-expanded="false" aria-controls="flotMas" aria-label="Contacto: locales, Instagram y WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><svg class="cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="f-ia" id="abrirChat" aria-expanded="false" aria-controls="chat"><span class="punto"></span><span class="txt">¿Te ayudo?</span><svg class="solo-movil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span class="sr">Abrir asistente</span></button>
 </div>
 
@@ -1410,7 +1479,7 @@ const NEGOCIO = {
     { id:"combomanada", n:"Menú Manada para 2", cat:"Combos", p:33, d:"Dos Clásicas, nachos de la manada para compartir y dos bebidas.", incluye:["clasica","clasica","nachos","refresco","refresco"], ico:"vasoR", t:[], kcal:2600, compartir:true }
   ],
   faq: [
-    ["¿Tenéis opciones sin gluten?","Sí. Todas las burgers se pueden pedir con pan sin gluten (+1 €) y se hacen en plancha separada. Las patatas se fríen en freidora exclusiva. Avísanos de que eres celíaco al pedir."],
+    ["¿Tenéis opciones sin gluten?","Sí. Todas las burgers se pueden pedir con pan sin gluten (+1 €). Si eres celíaco, avísanos al pedir o al reservar y te contamos cómo la preparamos."],
     ["¿Hace falta reservar?","No es obligatorio, pero viernes, sábados y domingos por la noche se llena. Con la reserva online tienes la mesa guardada 15 minutos."],
     ["¿Puedo pedir para recoger?","Sí. Añade lo que quieras a tu pedido, elige local y hora, y te lo tenemos listo en bolsa. Pagas al recogerlo."],
     ["¿Hacéis envío a domicilio?","Sí. En «Pedido» elige «A domicilio» y escribe tu código postal: llegamos a Guadalajara, Azuqueca y Alcalá, y el envío es gratis desde 35 €. También estamos en Glovo."],
@@ -1686,6 +1755,15 @@ function pintarCabLocal(){
   const ra = $("#resAqui"); if (ra) ra.onclick = () => reservarEn(localSel);
   $("#cambiarLoc").onclick = irAElegir;
 }
+(function(){
+  const f=document.querySelector(".flot"), b=document.getElementById("fMas");
+  if(!f||!b) return;
+  const pon=v=>{f.classList.toggle("abierto",v);b.setAttribute("aria-expanded",v)};
+  b.addEventListener("click",e=>{e.stopPropagation();pon(!f.classList.contains("abierto"))});
+  document.addEventListener("click",e=>{if(!f.contains(e.target))pon(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")pon(false)});
+  f.querySelectorAll(".flot-mas a,.flot-mas button").forEach(x=>x.addEventListener("click",()=>setTimeout(()=>pon(false),50)));
+})();
 function irAElegir(){ irA("#inicio .elegir", { block: "center" }); }
 function elegirLocal(id, saltar){
   const l = locPor(id); if (!l) return;
@@ -1775,6 +1853,13 @@ if (tv){
     else if (!e.isIntersecting) tv.pause();
   }), { threshold:.45 }).observe(tv);
   $("#truckPlay").onclick = () => { tv.currentTime = 0; tv.play().catch(() => {}); };
+  const caps = $$(".truck-caps button");
+  caps.forEach(b => b.onclick = () => { visto = true; tv.currentTime = +b.dataset.t; tv.play().catch(() => {}); });
+  tv.addEventListener("timeupdate", () => {
+    if (tv.duration) $("#truckBarra").style.width = (tv.currentTime / tv.duration * 100) + "%";
+    let k = -1; caps.forEach((b, i) => { if (tv.currentTime >= +b.dataset.t - .3) k = i; });
+    caps.forEach((b, i) => b.classList.toggle("activo", i === k));
+  });
   $("#truckWa").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent("Hola, quería presupuesto del food truck de The Lion Burger para un evento")}`;
 }
 
@@ -1928,12 +2013,38 @@ function pintarTaller(){
   const nuevas = new Set(); c.forEach((x,i) => { if (capasPrev[i]!==x) nuevas.add(i); });
   if (!reduce && capasPrev.length===0) c.forEach((x,i)=>nuevas.add(i));
   $("#svgTaller").innerHTML = burgerSVG(c, reduce ? null : nuevas);
+  pintarPila(c, nuevas);
   $("#svgTaller").querySelectorAll(".ly.cae").forEach((g,k) => g.style.animationDelay = (k*0.07)+"s");
   capasPrev = c;
   $("#precioB").textContent = euro(precioB());
   $("#kcalB").textContent = c.reduce((s,x)=>s+(CAPAS[x]?.kcal||0),0);
   $("#nombreB").textContent = nombreB();
 }
+/* capas renderizadas en Blender (3D/render_taller.py): si cargan, sustituyen al dibujo */
+const PILA = { pxAlto: 192.25, base: 330.7, ancho: 600,
+  alto: { pan:.32, panArriba:.68, panNegro:.68, carne:.28, doble:.56, veg:.28, queso:.035, provolone:.035, cabra:.035, lechuga:.08, tomate:.085,
+          bacon:.09, salsa:.035, cebolla:.05, pepinillo:.045, huevo:.09, caram:.07, crispy:.09, setas:.12, aguacate:.08, jalapeno:.06 } };
+let pila3d = false;
+(function(){ const t = new Image(); t.onload = () => { pila3d = true; $(".lienzo").classList.add("con-3d"); capasPrev = []; pintarTaller(); }; t.src = "img/taller/pan.webp"; })();
+function pintarPila(c, nuevas){
+  if (!pila3d) return;
+  const caja = $("#pila"), w = caja.clientWidth || 400, f = w / PILA.ancho;
+  const clave = x => x==="queso" ? B.queso : x;           // el queso elegido (cheddar, provolone, cabra)
+  let z = 0; const pos = c.map(x => { const y = z; z += PILA.alto[clave(x)] ?? .05; return y; });
+  const centro = z / 2 * PILA.pxAlto * f;                 // centra la pila según su altura total
+  const prev = [...caja.children];
+  caja.innerHTML = "";
+  c.forEach((x, i) => {
+    const k = clave(x), img = document.createElement("img");
+    img.src = `img/taller/${k}.webp`; img.alt = ""; img.decoding = "async";
+    if (k === "salsa") img.className = "s-" + B.salsa;
+    if (nuevas && nuevas.has(i)) { img.classList.add("cae"); img.style.animationDelay = (i * 0.06) + "s"; }
+    img.style.transform = `translateY(${(centro - pos[i] * PILA.pxAlto * f).toFixed(1)}px)`;
+    img.style.zIndex = i + 1;
+    caja.appendChild(img);
+  });
+}
+addEventListener("resize", () => pila3d && pintarPila(capasB(), null));
 $("#anadirB").onclick = () => {
   const desc = [TALLER[0].ops.find(o=>o[0]===B.pan)[1], TALLER[1].ops.find(o=>o[0]===B.carne)[1], TALLER[2].ops.find(o=>o[0]===B.queso)[1], ...[...B.extras].map(e=>TALLER[3].ops.find(o=>o[0]===e)[1]), "salsa "+TALLER[4].ops.find(o=>o[0]===B.salsa)[1]].join(", ");
   const id = "custom-" + Date.now().toString(36);
@@ -1973,7 +2084,7 @@ function pintarPedido(){
   const c = $("#contador"); if (c.textContent != n){ c.textContent=n; c.classList.remove("salta"); void c.offsetWidth; c.classList.add("salta"); }
   const total = ids.reduce((s,id)=>s+prodPor(id).p*pedido[id],0);
   if (!ids.length){
-    $("#lineas").innerHTML = `<div class="vacio-c"><svg viewBox="0 0 300 300">${burgerSVG(["pan","carne","queso","lechuga","panArriba"])}</svg><p><b>Tu pedido está vacío.</b><br>Añade platos desde la carta y los recoges en tu local.</p><a class="btn negro" href="#carta" id="irCarta" style="margin-top:14px">Ver la carta</a></div>`;
+    $("#lineas").innerHTML = `<div class="vacio-c"><img class="vacio-3d" src="img/3d-ico-burger-500.webp" alt="" width="170" height="170"><p><b>Tu pedido está vacío.</b><br>Añade platos desde la carta y los recoges en tu local.</p><a class="btn negro" href="#carta" id="irCarta" style="margin-top:14px">Ver la carta</a></div>`;
     $("#pieCajon").innerHTML = ""; $("#irCarta").onclick = cerrarPedido; return;
   }
   $("#lineas").innerHTML = ids.map(id => { const p = prodPor(id); return `
@@ -2125,7 +2236,7 @@ function pintarLocales(){
   $("#listaLoc").innerHTML = NEGOCIO.locales.map(l => { const q = encodeURIComponent("The Lion Burger " + l.dir.replace(" · "," ")); return `
     <article class="loc" data-sel="${l.id===localMapa}" data-id="${l.id}">
       <div class="loc-cab"><h3>${l.nombre}</h3><span class="est ${ab?"":"cerrado"}"><i></i>${ab ? `Abierto · hasta las ${fin}` : "Cerrado"}</span></div>
-      <span class="dir">${l.dir}</span>
+      <span class="dir">${l.dir}${l.confirmado === false ? `<span class="porconf" title="Dato de ejemplo: falta confirmarlo con el restaurante">Dirección por confirmar</span>` : ""}</span>
       <span class="mini">${l.nota?`<span class="estrella">★ ${l.nota}</span>`:""}${l.extras.map(x=>`<span>✓ ${x}</span>`).join("")}</span>
       <div class="hoy-h">${ab ? `Hoy: <b>${tramosTxt(hoy)}</b>` : prox ? `Abre <b>${prox}</b>` : ""}</div>
       <details class="semana" ${abiertos.has(l.id)?"open":""}><summary>Horario de la semana</summary><table>${[1,2,3,4,5,6,0].map(d => `<tr class="${d===hoy?"hoy":""}"><td>${DIAS[d]}${d===hoy?" (hoy)":""}</td><td>${tramosTxt(d)}</td></tr>`).join("")}</table></details>
@@ -2464,7 +2575,7 @@ function responde(html){
 const TEMAS = {
   "Horario": () => `Hoy ${abiertoAhora()?"<b>estamos abiertos</b>":"estamos cerrados"}${abiertoAhora()?"":`; abrimos ${proximaApertura()}`}. De martes a domingo damos comidas y cenas; los lunes, solo cenas. <a href="#" data-ir="#dudas">Ver horario completo</a>`,
   "Reservar": () => `Reservar te lleva un minuto: eliges local, personas, día y hora. <a href="#" data-ir="#reservar">Ir a reservar</a>`,
-  "Sin gluten": () => `Todas las burgers se pueden hacer con pan sin gluten (+1 €), en plancha separada, y las patatas van en freidora aparte. Dilo al pedir.`,
+  "Sin gluten": () => `Todas las burgers se pueden hacer con pan sin gluten (+1 €). Si eres celíaco, dilo al pedir y te contamos cómo la preparamos.`,
   "Para recoger": () => `Añade platos a tu pedido desde la carta, elige local y hora, y nos lo mandas por WhatsApp. Pagas al recoger. <a href="#" data-ir="#carta">Ir a la carta</a>`,
   "Locales": () => `Tenemos 4: ${NEGOCIO.locales.map(l=>`<b>${l.nombre}</b>`).join(", ")}. <a href="#" data-ir="#locales">Ver mapa y cómo llegar</a>`,
   "Recomiéndame": () => { const p = NEGOCIO.carta.find(x=>x.id==="emmy"); return `Si es tu primera vez, pide la <b>${p.n}</b> (${euro(p.p)}): ganó la Ruta de la Hamburguesa. Con unas Patatas Lion para compartir, perfecto.`; }
