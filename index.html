@@ -22,7 +22,7 @@
   --cab:118px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--cab) + 10px)}
+html{scroll-padding-top:calc(var(--cab) + 10px)}
 html,body{overflow-x:clip}
 body{font-family:var(--f-texto);background:var(--papel);color:var(--tinta);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
@@ -119,6 +119,20 @@ h2{font-size:clamp(46px,6vw,78px)}
 .cab-2 ul::-webkit-scrollbar{display:none}
 .cab-2 a{display:block;padding:7px 16px;border-radius:var(--radio);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border:1px solid transparent;transition:border-color .2s,color .2s}
 .cab-2 a:hover{color:var(--oro)}
+#principal{min-height:calc(100dvh - var(--cab))}
+#principal>[hidden]{display:none!important}
+#principal.entra>:not([hidden]){animation:pantallaEntra .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pantallaEntra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sig-pant{background:var(--tinta);color:#fff;border-top:1px solid #2a2117}
+.sig-pant .env{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;padding-bottom:26px;flex-wrap:wrap}
+.sig-pant a{color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.sig-pant a small{font-size:13px;color:#b9a98f;font-weight:600}
+.sig-pant a b{font-family:var(--disp, inherit);font-size:clamp(26px,3.2vw,40px);text-transform:uppercase;line-height:1;transition:color .2s}
+.sig-pant a:hover b{color:var(--oro)}
+.sig-pant .sig{text-align:right;align-items:flex-end}
+.sig-pant .sig b::after{content:" →"}
+.sig-pant .ant b::before{content:"← "}
+@media (prefers-reduced-motion:reduce){#principal.entra>:not([hidden]){animation:none}}
 .cab-2 a.activo{border-color:var(--oro);color:var(--oro);background:rgba(245,179,1,.08)}
 
 /* ---------- Portada ---------- */
@@ -1592,12 +1606,52 @@ const sumaMin = (h, m) => hhmm(aMin(h) + m);
 const ICO_BOLSA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 const ICO_MOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M12 17L9 9H6"/></svg>';
 
+/* ------------------ pantallas: cada apartado de la barra se ve por separado ------------------ */
 const secciones = ["inicio","novedades","combos","carta","reservar","taller","foodtruck","locales","dudas"];
-const obs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  $$("#navSec a").forEach(a => a.classList.toggle("activo", a.getAttribute("href")==="#"+e.target.id && (!a.dataset.cat || a.dataset.cat===catActual)));
-}), {rootMargin:"-45% 0px -50% 0px"});
-secciones.forEach(id => obs.observe(document.getElementById(id)));
+const NOMBRE_PANT = {inicio:"Elige local",novedades:"Novedades",combos:"Combos",carta:"La carta",reservar:"Reservar mesa",taller:"Arma tu burger",foodtruck:"Food truck",locales:"Locales",dudas:"Dudas y contacto"};
+const PRINCIPAL = $("#principal");
+// Cada bloque de <main> pertenece a la última pantalla con id que va antes (la cinta, a inicio; el manifiesto, a locales)
+(() => { let ult = "inicio"; [...PRINCIPAL.children].forEach(el => { if (secciones.includes(el.id)) ult = el.id; el.dataset.p = ult; }); })();
+const sigPant = document.createElement("nav");
+sigPant.className = "sig-pant"; sigPant.setAttribute("aria-label", "Otras pantallas");
+PRINCIPAL.after(sigPant);
+function pantallaDe(el){ while (el && el.parentElement !== PRINCIPAL) el = el.parentElement; return el ? el.dataset.p : null; }
+let pantalla = null;
+function mostrar(p, { historial = "push" } = {}){
+  if (!secciones.includes(p)) p = "inicio";
+  const nueva = p !== pantalla; pantalla = p;
+  [...PRINCIPAL.children].forEach(el => { el.hidden = el.dataset.p !== p; });
+  if (nueva && !reduce){ PRINCIPAL.classList.remove("entra"); void PRINCIPAL.offsetWidth; PRINCIPAL.classList.add("entra"); }
+  const ul = $("#navSec");
+  $$("#navSec a").forEach(a => {
+    const on = a.getAttribute("href") === "#" + p;
+    a.classList.toggle("activo", on);
+    if (on){ a.setAttribute("aria-current", "page"); ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" }); }
+    else a.removeAttribute("aria-current");
+  });
+  const i = secciones.indexOf(p), ant = secciones[i - 1], sig = secciones[i + 1];
+  sigPant.innerHTML = `<div class="env">${ant ? `<a class="ant" href="#${ant}"><small>Anterior</small><b>${NOMBRE_PANT[ant]}</b></a>` : "<span></span>"}${sig ? `<a class="sig" href="#${sig}"><small>Siguiente</small><b>${NOMBRE_PANT[sig]}</b></a>` : ""}</div>`;
+  if (historial === "push" && location.hash !== "#" + p) history.pushState(null, "", "#" + p);
+  if (historial === "replace") history.replaceState(null, "", "#" + p);
+  if (nueva) window.scrollTo({ top: 0, behavior: "auto" });
+}
+// Lleva a un sitio de la web: abre su pantalla y, si es algo de dentro (p. ej. una parte de la carta), baja hasta él
+function irA(sel, { block = "start" } = {}){
+  const el = typeof sel === "string" ? document.querySelector(sel) : sel;
+  const p = el && pantallaDe(el); if (!p) return;
+  const estaba = pantalla === p;
+  mostrar(p);
+  if (!secciones.includes(el.id)) requestAnimationFrame(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block }));
+  else if (estaba) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+  const id = a.getAttribute("href").slice(1); if (!id) return;
+  const el = document.getElementById(id); if (!el || el === PRINCIPAL || !PRINCIPAL.contains(el)) return;
+  e.preventDefault(); irA(el);
+});
+addEventListener("popstate", () => mostrar(location.hash.slice(1), { historial: "no" }));
+(() => { const h = location.hash.slice(1), el = h && document.getElementById(h); mostrar(el ? pantallaDe(el) : "inicio", { historial: "replace" }); })();
 
 /* ------------------ elegir local (lo primero de la página) ------------------ */
 // Todo cuelga del local elegido: su carta, la reserva (ya con ese local), la recogida y la cabecera.
@@ -1632,7 +1686,7 @@ function pintarCabLocal(){
   const ra = $("#resAqui"); if (ra) ra.onclick = () => reservarEn(localSel);
   $("#cambiarLoc").onclick = irAElegir;
 }
-function irAElegir(){ $("#inicio .elegir").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"center" }); }
+function irAElegir(){ irA("#inicio .elegir", { block: "center" }); }
 function elegirLocal(id, saltar){
   const l = locPor(id); if (!l) return;
   localSel = id; guarda("local", id);
@@ -1641,7 +1695,7 @@ function elegirLocal(id, saltar){
   pintarOpLoc(); if (paso === 0) ir(1); else actualizar();
   const s = $("#selLoc"); if (s) s.value = id;
   pintarLocsHero(); pintarCabLocal(); pintarCarta(); pintarLocales();
-  if (saltar) $("#novedades").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  if (saltar) irA("#novedades");
 }
 $("#chipLoc").onclick = irAElegir;
 
@@ -1817,7 +1871,7 @@ function sugerir(){
 function irBusqueda(id){
   textoBusca = id ? NEGOCIO.carta.find(p=>p.id===id).n : busca.value.trim();
   catActual = "Todo"; pintarCarta(); sug.classList.remove("ver");
-  $("#carta").scrollIntoView({behavior: reduce?"auto":"smooth"});
+  irA("#carta");
 }
 busca.addEventListener("input", sugerir);
 busca.addEventListener("keydown", e => {
@@ -2091,7 +2145,7 @@ function pintarLocales(){
   }
 }
 function reservarEn(id){
-  $("#reservar").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  irA("#reservar");
   const b = $(`#opLoc [data-id="${id}"]`); if (b) b.click();
 }
 $("#verMapa").onclick = () => { mapaOk = true; pintarLocales(); };
@@ -2405,7 +2459,7 @@ let chatIniciado = false;
 function burb(html, quien){ const b=document.createElement("div"); b.className="burb "+quien; b.innerHTML=html; hilo.appendChild(b); hilo.scrollTop=hilo.scrollHeight; return b; }
 function responde(html){
   const e = burb('<span class="escribe"><i></i><i></i><i></i></span>',"bot");
-  setTimeout(() => { e.innerHTML = html; hilo.scrollTop = hilo.scrollHeight; e.querySelectorAll("[data-ir]").forEach(a => a.onclick = ev => { ev.preventDefault(); cerrarChat(); document.querySelector(a.dataset.ir).scrollIntoView({behavior: reduce?"auto":"smooth"}); }); }, reduce?50:700);
+  setTimeout(() => { e.innerHTML = html; hilo.scrollTop = hilo.scrollHeight; e.querySelectorAll("[data-ir]").forEach(a => a.onclick = ev => { ev.preventDefault(); cerrarChat(); irA(a.dataset.ir); }); }, reduce?50:700);
 }
 const TEMAS = {
   "Horario": () => `Hoy ${abiertoAhora()?"<b>estamos abiertos</b>":"estamos cerrados"}${abiertoAhora()?"":`; abrimos ${proximaApertura()}`}. De martes a domingo damos comidas y cenas; los lunes, solo cenas. <a href="#" data-ir="#dudas">Ver horario completo</a>`,
