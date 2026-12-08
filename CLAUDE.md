@@ -32,13 +32,13 @@ Cambios grandes o arriesgados: rama (`git switch -c <nombre>`), `git push -u ori
 ## 3. Reglas de este repositorio
 
 - GitHub Pages: un push a `main` publica en https://impactwere.github.io/lionburger-web/ .
-- Esta carpeta es **la copia publicada**. La web se trabaja en `../Web_fuente` y se trae aquí con `node ../Web_fuente/publicar.mjs`.
+- Esta carpeta es **la copia publicada**. La web se trabaja en `../Fuente_web` y se trae aquí con `node ../Fuente_web/publicar.mjs`.
 - Datos reales de clientes: no se copian, no se pegan en herramientas externas y no se usan en pruebas ni simulaciones.
 - Las claves viven en `.env` (local) y en el servicio donde se despliega; aquí solo sus nombres. Si ves una clave en algo que se va a subir, para y avisa.
 
 ## 4. Comandos
 
-- `node ../Web_fuente/publicar.mjs` y después commit + push aquí
+- `node ../Fuente_web/publicar.mjs` y después commit + push aquí
 
 ## 5. El resto de ImpactWere
 
