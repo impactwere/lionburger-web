@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Gvltzal74V7WRfv0aoQ48jyfNTwNwpaqAnWXsoLi014='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lion Burger | Hamburguesas a la brasa · Elige tu local, mira su carta y reserva</title>
@@ -9,6 +10,7 @@
 <meta name="theme-color" content="#0E0B08">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23F5B301'/%3E%3Ccircle cx='24' cy='25' r='10' fill='%230E0B08'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fuentes-web/letras-13819bd4ed.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
 :root{
   --oro:#F5B301; --oro2:#FFCC3D; --sobre-oro:#1A1000;
@@ -1198,7 +1200,7 @@ dialog{margin:auto}
           <p style="font-weight:700;font-size:14px;margin-bottom:6px">¿Es una ocasión especial?</p>
           <div class="ocasion" id="ocasion"></div>
           <div class="campo"><label for="notas">Alergias o peticiones</label><textarea id="notas" rows="2" placeholder="Celíaco, trona para el peque, mesa tranquila…"></textarea></div>
-          <label class="check"><input type="checkbox" id="acepto"> <span>Acepto que The Lion Burger use estos datos solo para gestionar mi reserva. <a href="#">Privacidad</a></span></label>
+          <label class="check"><input type="checkbox" id="acepto"> <span>Es una demostración: usa datos inventados. Acepto que ImpactWere use estos datos solo para gestionar esta reserva de prueba. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>
           <span class="err" id="eAcepto" style="color:var(--ketchup);font-size:13px;font-weight:700"></span>
           <input type="text" id="webUrl" name="web_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         </div>
@@ -1336,7 +1338,7 @@ dialog{margin:auto}
     <div class="pie-cols">
       <div><h4>The Lion Burger</h4><ul><li>C/ Prado Taracena, 8 · Guadalajara</li><li>Bulevar Clara Campoamor, 2 · Guadalajara</li><li><a href="tel:+34949410494">Tel. 949 41 04 94</a></li></ul></div>
       <div><h4>Comer</h4><ul><li><a href="#carta">La carta</a></li><li><a href="#taller">Arma tu burger</a></li><li><a href="#reservar">Reservar mesa</a></li><li><a href="https://glovoapp.com/es/es/guadalajara/stores/the-lion-burger-gdl" target="_blank" rel="noopener">A domicilio</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Aviso legal</a></li><li><a href="#">Privacidad</a></li><li><a href="#" id="pieCookies">Cookies · Configurar</a></li><li><a href="#">Alérgenos</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacidad.html#aviso">Aviso legal</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="#" id="pieCookies">Cookies · Configurar</a></li><li><a href="#carta">Alérgenos</a></li></ul></div>
       <div><h4>Hecho por ImpactWere</h4><p>Web con reservas, pedidos para recoger y asistente por WhatsApp.</p><p style="margin-top:8px"><a href="https://impactwere.github.io/" target="_blank" rel="noopener" style="text-decoration:underline">Quiero una así</a></p></div>
     </div>
     <div class="pie-fin"><span>© <span id="anio"></span> The Lion Burger</span><span>Precios con IVA · Pago en el local con tarjeta o efectivo</span></div>
@@ -2130,7 +2132,7 @@ function pintarPedido(){
       <label class="sr" for="nomPedido">Tu nombre</label>
       <input class="sel" id="nomPedido" placeholder="${casa ? "Tu nombre (para el repartidor)" : "Tu nombre para la bolsa"}" value="${esc(prev.nom)}" autocomplete="given-name">
       ${enLinea ? `<label class="sr" for="telPedido">Tu móvil</label><input class="sel" id="telPedido" type="tel" inputmode="tel" placeholder="${casa ? "Tu móvil (por si el repartidor no te encuentra)" : "Tu móvil (te avisamos cuando esté listo)"}" value="${esc(prev.tel)}" autocomplete="tel">
-      <label class="check"><input type="checkbox" id="aceptoPedido" ${prev.ok?"checked":""}> <span>Acepto que The Lion Burger use estos datos solo para preparar${casa ? " y llevarme" : ""} mi pedido.</span></label>` : ""}
+      <label class="check"><input type="checkbox" id="aceptoPedido" ${prev.ok?"checked":""}> <span>Es una demostración: usa datos inventados. Acepto que ImpactWere use estos datos solo para gestionar este pedido de prueba. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>` : ""}
       <span class="err-pedido" id="errPedido" aria-live="polite"></span>
     </div>
     <button class="btn rojo" id="enviarPedido" style="width:100%" ${puede?"":"disabled"}>${enLinea ? (casa ? `Pedir a domicilio · ${euro(total + envio)}` : "Hacer el pedido") : "Enviar pedido por WhatsApp"}</button>

@@ -1,0 +1,21 @@
+/* Páginas sueltas de la propuesta de The Lion Burger (privacidad y 404): oro, tinta y papel. */
+:root{--oro:#F5B301;--tinta:#0E0B08;--papel:#FFFDF8;--crema:#F7F1E6;--linea:#E6DCCB;--suave:#6E6253;--ketchup:#E0301E}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+a{color:var(--tinta);text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.aviso{margin:0;padding:8px 16px;text-align:center;font-size:14px;font-weight:600;background:var(--tinta);color:#fff}
+.aviso a{color:#fff}
+main{width:min(100% - 40px,760px);margin:0 auto;padding:48px 0 80px}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1}
+h1{font-size:clamp(44px,7vw,72px);margin:0 0 12px}
+h2{font-size:32px;margin:40px 0 8px}
+.pie{color:var(--suave);font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{background:var(--crema)}
+.error{text-align:center;padding-top:12vh}
+.cifra{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(110px,24vw,220px);line-height:1;color:var(--oro);margin:0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--oro);color:#1A1000;font-weight:700;text-decoration:none;margin:8px 6px}
+.btn.linea{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tinta)}
+@media (max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:4px 12px}tr{border-bottom:1px solid var(--linea);padding:8px 0}}
