@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Gvltzal74V7WRfv0aoQ48jyfNTwNwpaqAnWXsoLi014='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NtdBduxpA3e3rJmP7j0dBasTLRnzZZMiLL/7JpqrZu0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lion Burger | Hamburguesas a la brasa · Elige tu local, mira su carta y reserva</title>
@@ -2592,7 +2592,7 @@ $("#formChat").onsubmit = e => {
 };
 function abrirChat(){
   chat.classList.add("ver"); chat.setAttribute("aria-hidden","false"); $("#abrirChat").setAttribute("aria-expanded","true");
-  if (!chatIniciado){ chatIniciado=true; responde("¡Hola! Soy Leo 🦁. Te ayudo con el horario, reservas, alérgenos o pedidos para recoger. ¿Qué necesitas?"); }
+  if (!chatIniciado){ chatIniciado=true; responde("¡Hola! Soy Leo 🦁, el asistente automático de The Lion Burger. Te ayudo con el horario, reservas, alérgenos o pedidos para recoger. ¿Qué necesitas?"); }
   setTimeout(()=>$("#msg").focus(),200);
 }
 function cerrarChat(){ chat.classList.remove("ver"); chat.setAttribute("aria-hidden","true"); $("#abrirChat").setAttribute("aria-expanded","false"); }
