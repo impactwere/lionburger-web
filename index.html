@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Pp72iBlphChcbr9NMmw/RLYCB9k/usBOi8FEKCS43z4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AdpvOOngAE4FdG3ZmtsEhXeAV0+bzEMGIgJERpwsqFY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lion Burger | Hamburguesas a la brasa · Elige tu local, mira su carta y reserva</title>
 <meta name="description" content="The Lion Burger: hamburguesas de carne madurada a la brasa. Cuatro locales, carta completa, reserva de mesa en un minuto y pedidos para recoger.">
-<meta name="theme-color" content="#0E0B08">
+<meta name="theme-color" content="#F5B301">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23F5B301'/%3E%3Ccircle cx='24' cy='25' r='10' fill='%230E0B08'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fuentes-web/bowlby-one-latin.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="img/melena-patatas.webp" fetchpriority="high">
 <link rel="stylesheet" href="fuentes-web/letras-13819bd4ed.css">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
@@ -17,7 +19,7 @@
   --tinta:#0E0B08; --tinta2:#17120D; --tinta3:#221A12;
   --ketchup:#E0301E; --pepinillo:#4E8A2E;
   --crema:#F7F1E6; --papel:#FFFDF8; --linea:#E6DCCB; --suave:#6E6253;
-  --f-titulo:"Bebas Neue",Impact,sans-serif; --f-texto:Archivo,system-ui,sans-serif;
+  --f-titulo:"Bowlby One",Impact,sans-serif; --f-texto:Archivo,system-ui,sans-serif;
   --radio:8px; --radio-g:22px;
   --cab:118px;
 }
@@ -35,12 +37,8 @@ button{cursor:pointer;background:none;border:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1,h2,h3,.t{font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
 h2{font-size:clamp(46px,6vw,78px)}
-.kicker{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:10px;text-wrap:balance}
-.claro .kicker{color:#B57E00}
 .intro{color:var(--suave);font-size:18px;max-width:58ch;margin-top:14px}
 .oscuro .intro{color:#B9AE9E}
-.marca-agua{position:absolute;font-family:var(--f-titulo);font-size:clamp(140px,22vw,330px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(245,179,1,.16);pointer-events:none;user-select:none;white-space:nowrap}
-.claro .marca-agua{-webkit-text-stroke-color:rgba(181,126,0,.14)}
 .cab-sec{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px;position:relative}
 .enlace{font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--suave)}
 .enlace:hover{color:var(--tinta)}
@@ -57,15 +55,12 @@ h2{font-size:clamp(46px,6vw,78px)}
 .btn svg{width:18px;height:18px}
 
 /* ---------- Barra de aviso ---------- */
-.barra-top{display:flex;background:var(--oro);height:34px}
-.aviso-top{background:var(--oro);color:var(--sobre-oro);font-size:14px;font-weight:600;text-align:center;height:34px;overflow:hidden;position:relative;flex:1;min-width:0}
 .ir-panel{display:flex;align-items:center;gap:8px;background:var(--tinta);color:var(--oro);font-size:13px;font-weight:700;padding:0 16px;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
 .ir-panel:hover,.ir-panel:focus-visible{background:var(--ketchup);color:#fff}
 .ir-panel svg{width:15px;height:15px;flex:none}
 .ir-panel .pto{width:7px;height:7px;border-radius:50%;background:#8a8070;flex:none}
 .ir-panel.vivo .pto{background:#4ade80;box-shadow:0 0 0 3px #4ade8033}
-.ir-panel .txt-corto{display:none}
-@media (max-width:620px){.ir-panel .txt-largo{display:none}.ir-panel .txt-corto{display:inline}.ir-panel{padding:0 12px}.aviso-top{font-size:12.5px}}
+@media (max-width:620px){.ir-panel{padding:0 12px}}
 .conexion{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--suave);margin:0 0 12px}
 .conexion i{width:8px;height:8px;border-radius:50%;background:#8a8070;flex:none}
 .conexion.vivo i{background:#4ade80;box-shadow:0 0 0 3px #4ade8033}
@@ -75,14 +70,10 @@ h2{font-size:clamp(46px,6vw,78px)}
 .datos-pedido .check{font-size:12.5px}
 .err-pedido{color:var(--ketchup);font-size:13px;font-weight:700;min-height:1em}
 .ticket-p{border-radius:14px;background:var(--tinta);color:#fff;padding:18px;display:grid;gap:8px;animation:imprime .9s cubic-bezier(.2,1.2,.4,1) both}
-.ticket-p .cod{font:400 34px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;color:var(--oro)}
+.ticket-p .cod{font:400 34px/1 "Bowlby One",Impact,sans-serif;letter-spacing:.06em;color:var(--oro)}
 .ticket-p small{color:#cfc4b2}
 .buscar-res{display:grid;gap:8px;border-top:1px dashed var(--linea);margin-top:16px;padding-top:14px}
 .buscar-res .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.res-item .est-r{font-size:12px;font-weight:700}
-.aviso-top span{position:absolute;inset:0;display:block;line-height:34px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .5s,opacity .5s}
-.aviso-top span.fuera{transform:translateY(-100%);opacity:0}
-.aviso-top span.espera{transform:translateY(100%);opacity:0}
 
 /* ---------- Cabecera ---------- */
 .cab{position:sticky;top:0;z-index:70;background:var(--tinta);color:#fff;border-bottom:1px solid #2a2117}
@@ -129,7 +120,7 @@ h2{font-size:clamp(46px,6vw,78px)}
 .sig-pant .env{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;padding-bottom:26px;flex-wrap:wrap}
 .sig-pant a{color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:2px}
 .sig-pant a small{font-size:13px;color:#b9a98f;font-weight:600}
-.sig-pant a b{font-family:var(--f-titulo);font-weight:400;letter-spacing:.02em;font-size:clamp(30px,3.6vw,48px);text-transform:uppercase;line-height:1;transition:color .2s,transform .25s cubic-bezier(.2,.9,.2,1)}
+.sig-pant a b{font-family:var(--f-titulo);font-weight:400;letter-spacing:.02em;font-size:clamp(30px,3.6vw,48px);line-height:1;transition:color .2s,transform .25s cubic-bezier(.2,.9,.2,1)}
 .sig-pant .sig:hover b{transform:translateX(6px)}
 .sig-pant .ant:hover b{transform:translateX(-6px)}
 .sig-pant a:hover b{color:var(--oro)}
@@ -140,56 +131,12 @@ h2{font-size:clamp(46px,6vw,78px)}
 .cab-2 a.activo{border-color:var(--oro);color:var(--oro);background:rgba(245,179,1,.08)}
 
 /* ---------- Portada ---------- */
-.hero{position:relative;background:var(--tinta);color:#fff;overflow:hidden;padding:74px 0 0}
-.hero::before{content:"";position:absolute;width:900px;height:900px;right:-200px;top:-300px;background:radial-gradient(circle,rgba(245,179,1,.22),transparent 62%);pointer-events:none}
-.hero::after{content:"";position:absolute;width:700px;height:700px;left:-300px;bottom:-400px;background:radial-gradient(circle,rgba(224,48,30,.16),transparent 65%);pointer-events:none}
-.hero .marca-agua{left:-10px;top:30px}
-.hero-g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;z-index:1;padding-bottom:70px}
-.hero-g>*,.taller>*,.res-g>*,.loc-g>*,.bloque>*,.faq-g>*{min-width:0}
-.hero h1{font-size:clamp(70px,9.4vw,138px);line-height:.86}
-.hero h1 span{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em}
-.hero h1 span i{display:block;font-style:normal;animation:subir .9s cubic-bezier(.2,.9,.2,1) both}
-.hero h1 span:nth-child(2) i{animation-delay:.12s}
-.hero h1 span:nth-child(3) i{animation-delay:.24s;color:var(--oro)}
-@keyframes subir{from{transform:translateY(105%)}}
-.hero p.lead{font-size:19px;color:#CFC5B5;max-width:46ch;margin:26px 0 30px;animation:aparece .8s .5s both}
-.hero .botones{display:flex;gap:12px;flex-wrap:wrap;animation:aparece .8s .65s both}
+.taller>*,.res-g>*,.loc-g>*,.bloque>*,.faq-g>*{min-width:0}
 @keyframes aparece{from{opacity:0;transform:translateY(14px)}}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;animation:aparece .8s .8s both}
-.chips span{font-family:var(--f-titulo);font-size:21px;letter-spacing:.03em;padding:4px 12px 2px;background:#fff;color:var(--tinta)}
-.chips span:last-child{background:var(--oro)}
-.premio{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:24px;border-top:1px solid #2e251a;max-width:470px;animation:aparece .8s .95s both}
-.premio .copa{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(145deg,var(--oro2),#C98A00);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(245,179,1,.12)}
-.premio .copa svg{width:26px}
-.premio p{font-size:14.5px;color:#CFC5B5;line-height:1.45}
-.premio strong{color:#fff}
 
 /* Escaparate 3D */
-.escaparate{position:relative}
-.escaparate .t{font-size:44px;margin-bottom:4px}
-.abanico{position:relative;height:400px;perspective:1200px;margin:10px 0 20px}
-.carta3d{position:absolute;left:50%;top:50%;width:240px;height:320px;margin:-160px 0 0 -120px;border-radius:18px;background:linear-gradient(160deg,#2b2117,#15100b);border:1px solid #3d3122;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .5s,border-color .5s;cursor:pointer;overflow:hidden}
-.carta3d::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(245,179,1,.28),transparent 60%)}
-.carta3d svg{position:absolute;left:50%;top:40px;width:220px;transform:translateX(-50%);filter:drop-shadow(0 18px 20px rgba(0,0,0,.5));transition:transform .6s}
-.carta3d .nom{position:relative;font-weight:700;line-height:1.2;font-size:16px}
-.carta3d .pre{position:relative;font-family:var(--f-titulo);font-size:38px;color:var(--oro);line-height:1}
-.carta3d .sello-c{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:6px;background:var(--ketchup);z-index:1}
-.carta3d.p0{transform:translateX(-190px) rotateY(28deg) rotateZ(-6deg) scale(.82);opacity:.75}
-.carta3d.p1{transform:translateZ(60px);border-color:var(--oro);box-shadow:0 30px 80px -20px rgba(245,179,1,.45);z-index:2}
-.carta3d.p2{transform:translateX(190px) rotateY(-28deg) rotateZ(6deg) scale(.82);opacity:.75}
-.carta3d.p1:hover svg{transform:translateX(-50%) scale(1.07) rotate(-3deg)}
-.pestanas-h{display:flex;gap:4px;border-bottom:1px solid #2e251a;overflow-x:auto;scrollbar-width:none}
-.pestanas-h button{padding:12px 16px;font-weight:700;color:#8f8576;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
-.pestanas-h button[aria-selected="true"]{color:#fff;border-color:var(--oro)}
 
 /* Cinta */
-.cinta-m{background:var(--tinta2);color:#fff;border-block:1px solid #2e251a;overflow:hidden;position:relative;z-index:2}
-.cinta-m div{display:flex;width:max-content;animation:desfila 38s linear infinite}
-.cinta-m span{font-family:var(--f-titulo);font-size:34px;letter-spacing:.2em;padding:14px 28px;white-space:nowrap}
-.cinta-m span:nth-child(3n+2){color:transparent;-webkit-text-stroke:1px var(--oro)}
-.cinta-m span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--oro);margin-left:56px;vertical-align:middle}
-.cinta-m:hover div{animation-play-state:paused}
-@keyframes desfila{to{transform:translateX(-50%)}}
 
 /* ---------- Secciones ---------- */
 .sec{padding:100px 0;position:relative}
@@ -198,24 +145,9 @@ h2{font-size:clamp(46px,6vw,78px)}
 .oscuro{background:var(--tinta);color:#fff}
 
 /* Qué te apetece */
-.antojos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.antojo{position:relative;text-align:left;border-radius:14px;padding:22px 20px;color:#fff;background:linear-gradient(150deg,#2a2016 0%,#120e0a 70%);overflow:hidden;min-height:220px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.antojo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(245,179,1,.05) 0 2px,transparent 2px 14px);pointer-events:none}
-.antojo:hover{transform:translateY(-6px);box-shadow:0 24px 40px -18px rgba(14,11,8,.7)}
-.antojo .ic{width:48px;height:48px;border-radius:10px;background:rgba(245,179,1,.14);border:1px solid rgba(245,179,1,.35);display:grid;place-items:center;margin-bottom:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-.antojo:hover .ic{transform:rotate(-12deg) scale(1.1)}
-.antojo .ic svg{width:26px;stroke:var(--oro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.antojo h3{font-size:30px;margin:22px 0 6px}
-.antojo p{font-size:14px;color:#CFC5B5;line-height:1.45}
-.antojo small{display:block;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--oro)}
 
 /* Carta */
 .barra-carta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:26px;position:sticky;top:var(--cab);z-index:5;background:var(--crema);padding:12px 0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{padding:9px 16px;border-radius:var(--radio);font-weight:700;border:1.5px solid var(--linea);background:var(--papel);transition:all .2s}
-.tabs button:hover{border-color:var(--tinta)}
-.tabs button[aria-selected="true"]{background:var(--tinta);color:var(--oro);border-color:var(--tinta)}
-.tabs button sup{font-size:11px;margin-left:3px;opacity:.6}
 .filtros{display:flex;gap:6px;flex-wrap:wrap}
 .filtro{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--linea);font-size:14px;font-weight:700;background:var(--papel)}
 .filtro i{width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -242,7 +174,6 @@ h2{font-size:clamp(46px,6vw,78px)}
 .etq{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .etq span{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--crema);color:var(--tinta)}
 .etq .sg{background:#E2EFD9;color:#2F5D18}.etq .pica{background:#FBE0DC;color:#A3200F}.etq .veg{background:#E9F3D2;color:#47651A}
-.prod .pie-p{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:12px}
 .prod .precio{font-size:23px;font-weight:800}
 .prod .antes{font-size:13.5px;text-decoration:line-through;color:var(--suave)}
 .prod .btn{margin-top:12px;width:100%;padding:12px}
@@ -253,22 +184,21 @@ h2{font-size:clamp(46px,6vw,78px)}
 
 /* Arma tu burger */
 .taller{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:start;position:relative}
-.taller .marca-agua{right:-40px;top:-70px}
 .lienzo{position:sticky;top:calc(var(--cab) + 30px);border-radius:var(--radio-g);background:radial-gradient(circle at 50% 55%,rgba(245,179,1,.25),transparent 60%),linear-gradient(160deg,#241b12,#100c08);border:1px solid #3a2e20;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .lienzo svg{width:88%}
 /* capas 3D apiladas (img/taller/*.webp, mismo encuadre ortográfico: cada capa sube su altura acumulada) */
 .porconf{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(245,179,1,.14);color:#8a6200;vertical-align:1px}
-.vacio-3d{display:block;margin:0 auto 6px;width:170px;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent);filter:drop-shadow(0 14px 16px rgba(0,0,0,.18));animation:flota3d 6s ease-in-out infinite}
+.vacio-3d{display:block;margin:0 auto 6px;width:170px;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent);filter:drop-shadow(0 14px 16px rgba(0,0,0,.18))}
 @media (prefers-reduced-motion:reduce){.vacio-3d{animation:none}}
 .pila{position:absolute;left:10%;right:10%;top:3%;aspect-ratio:4/3;display:none}
 .lienzo.con-3d .pila{display:block}
 .lienzo.con-3d svg{display:none}
 .pila img{position:absolute;left:0;top:0;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
-.pila img.cae{animation:capaCae .55s cubic-bezier(.3,1.3,.5,1) both}
-@keyframes capaCae{from{opacity:0;translate:0 -140px}to{opacity:1;translate:0 0}}
 .pila img.s-chipotle{filter:hue-rotate(-14deg) saturate(1.3) brightness(.8)}
 .pila img.s-trufa{filter:saturate(.25) brightness(1.35) sepia(.35)}
 .pila img.s-bbq{filter:saturate(.9) brightness(.42) sepia(.4)}
+.pila img.cae{animation:capaCae .55s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes capaCae{from{opacity:0;translate:0 -140px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.pila img{transition:none}.pila img.cae{animation:none}}
 .lienzo .plato{position:absolute;bottom:9%;left:12%;right:12%;height:28px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
 .lienzo .total{position:absolute;left:20px;bottom:18px;font-family:var(--f-titulo);font-size:54px;line-height:1;color:var(--oro)}
@@ -294,19 +224,8 @@ h2{font-size:clamp(46px,6vw,78px)}
 /* Cómo la hacemos */
 .bloque{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:90px}
 .bloque:last-child{margin-bottom:0}
-.bloque.inv .panel{order:2}
 .panel{position:relative;border-radius:0 var(--radio-g) var(--radio-g) 0;margin-left:calc((100vw - min(1240px,100vw - 40px))/-2);background:linear-gradient(150deg,#3a3026,#1c160f);min-height:430px;display:grid;place-items:center;overflow:hidden}
-.bloque.inv .panel{border-radius:var(--radio-g) 0 0 var(--radio-g);margin-left:0;margin-right:calc((100vw - min(1240px,100vw - 40px))/-2)}
-.panel .palabra{position:absolute;left:40px;bottom:-14px;font-family:var(--f-titulo);font-size:clamp(90px,11vw,150px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28)}
 .panel svg{width:min(300px,70%);position:relative}
-.panel .flota{animation:flota 5s ease-in-out infinite}
-@keyframes flota{50%{transform:translateY(-12px) rotate(2deg)}}
-.lista-ok{list-style:none;margin-top:18px;display:grid;gap:10px}
-.lista-ok li{position:relative;padding-left:30px}
-.lista-ok li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--oro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='%230E0B08' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.dato-g{display:flex;gap:30px;margin-top:26px;flex-wrap:wrap}
-.dato-g div{font-size:14px;color:var(--suave)}
-.dato-g b{display:block;font-family:var(--f-titulo);font-size:52px;font-weight:400;color:var(--tinta);line-height:1}
 
 /* Locales */
 .loc-g{display:grid;grid-template-columns:440px 1fr;gap:24px}
@@ -335,7 +254,6 @@ h2{font-size:clamp(46px,6vw,78px)}
 .ficha-mapa .btn{padding:9px 14px;font-size:14px}
 
 /* Reservas */
-.reservas .marca-agua{left:-20px;bottom:-40px}
 .res-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start;position:relative}
 .ventajas{list-style:none;margin-top:30px;display:grid;gap:14px}
 .ventajas li{display:flex;gap:14px;align-items:flex-start}
@@ -435,14 +353,6 @@ h2{font-size:clamp(46px,6vw,78px)}
 @keyframes llueve{to{transform:translateY(680px) rotate(600deg);opacity:0}}
 
 /* Manifiesto */
-.manif{background:#15110C;color:#fff;overflow:hidden}
-.manif .marca-agua{left:-10px;top:30px;-webkit-text-stroke:0;color:rgba(255,255,255,.035)}
-.manif h2{font-size:clamp(54px,8.5vw,120px);max-width:14ch;position:relative}
-.manif h2 em{font-style:normal;color:var(--oro)}
-.manif-g{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px;position:relative}
-.manif-g div{border-top:2px solid var(--oro);padding-top:18px}
-.manif-g h3{font-size:30px;margin-bottom:8px}
-.manif-g p{color:#B9AE9E;font-size:15.5px}
 
 /* FAQ */
 .faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
@@ -543,11 +453,6 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 30px));
 dialog::backdrop{background:rgba(10,7,4,.6);backdrop-filter:blur(3px)}
 dialog[open]{animation:aparece .35s both}
 .dlg-cuerpo{padding:20px 22px;max-height:65vh;overflow:auto}
-.res-item{border:1.5px solid var(--linea);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.res-item b{font-family:var(--f-titulo);font-weight:400;font-size:24px;letter-spacing:.06em}
-.res-item small{display:block;color:var(--suave);font-size:13.5px}
-.res-item.cancelada{opacity:.5}
-.res-item button{font-weight:700;color:var(--ketchup);text-decoration:underline}
 .cookies{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(760px,calc(100% - 30px));background:var(--tinta);color:#fff;border:1px solid #3a2e20;border-radius:14px;padding:16px 18px;z-index:85;display:none;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .cookies.ver{display:flex;animation:aparece .5s both}
 .cookies p{flex:1;min-width:260px;font-size:14px;color:#CFC5B5}
@@ -561,22 +466,17 @@ dialog[open]{animation:aparece .35s both}
 /* Responsive */
 @media (max-width:1100px){
   .rejilla{grid-template-columns:repeat(3,1fr)}
-  .antojos{grid-template-columns:repeat(3,1fr)}
-  .antojo:nth-child(n+4){min-height:170px}
 }
 @media (max-width:960px){
   :root{--cab:164px}
   .cab-1{flex-wrap:wrap;height:auto;padding:12px 0;gap:12px}
   .buscador{order:3;flex-basis:100%;max-width:none}
   .cab-acc{margin-left:auto}
-  .hero-g,.taller,.bloque,.loc-g,.res-g,.faq-g{grid-template-columns:1fr}
-  .bloque.inv .panel{order:0}
-  .panel,.bloque.inv .panel{margin:0;border-radius:var(--radio-g);min-height:320px}
+  .taller,.bloque,.loc-g,.res-g,.faq-g{grid-template-columns:1fr}
+  .panel{margin:0;border-radius:var(--radio-g);min-height:320px}
   .lienzo{position:relative;top:0;max-width:520px}
   .mapa{min-height:380px}
-  .manif-g{grid-template-columns:1fr}
   .pie-cols{grid-template-columns:1fr 1fr}
-  .abanico{height:360px}
 }
 @media (max-width:640px){
   :root{--cab:158px}
@@ -590,18 +490,10 @@ dialog[open]{animation:aparece .35s both}
   .prod .cuerpo{padding:12px}
   .prod p{display:none}
   .prod .btn{font-size:14px;padding:10px 6px}
-  .antojos{grid-template-columns:1fr 1fr}
-  .antojo{min-height:160px!important}
-  .antojo:last-child{grid-column:1/-1}
   .sec{padding:76px 0}
   .op-loc,.dos{grid-template-columns:1fr}
   .reservador{padding:20px}
   .pasos li{font-size:0}
-  .carta3d{width:200px;height:270px;margin:-135px 0 0 -100px}
-  .carta3d svg{width:180px}
-  .carta3d.p0{transform:translateX(-120px) rotateY(28deg) scale(.75)}
-  .carta3d.p2{transform:translateX(120px) rotateY(-28deg) scale(.75)}
-  .abanico{height:310px}
   .flot .txt{display:none}
   .flot a,.flot button{width:50px;padding:0;justify-content:center}
   .barra-carta{position:static}
@@ -623,23 +515,12 @@ img.foto{width:100%;height:100%;object-fit:cover;display:block}
 .claro{background:radial-gradient(1100px 520px at 92% -8%,rgba(245,179,1,.14),transparent 62%),radial-gradient(900px 520px at -8% 108%,rgba(224,48,30,.07),transparent 60%),var(--grano),var(--papel)}
 .capa{background:radial-gradient(1000px 560px at 6% -10%,rgba(245,179,1,.18),transparent 60%),radial-gradient(800px 500px at 104% 100%,rgba(196,42,26,.09),transparent 60%),var(--grano),var(--crema)}
 .oscuro{background:radial-gradient(1000px 640px at 100% 0%,rgba(245,179,1,.11),transparent 60%),linear-gradient(180deg,var(--tinta) 0%,rgba(14,11,8,.93) 45%,rgba(14,11,8,.7) 100%),var(--grano-c),url(img/3d-fondo-brasa-960.webp) center bottom/cover no-repeat,var(--tinta)}
-.hero{background:radial-gradient(1200px 700px at 78% 40%,rgba(245,179,1,.10),transparent 60%),var(--grano-c),var(--tinta)}
 .reservas{background:linear-gradient(90deg,rgba(14,11,8,.97) 0%,rgba(14,11,8,.92) 42%,rgba(14,11,8,.62) 100%),url(img/photo-f36666747.webp) center 70%/cover no-repeat,var(--tinta)}
-.manif{background:linear-gradient(90deg,#120d08 28%,rgba(18,13,8,.86) 52%,rgba(18,13,8,.25) 100%),url(img/photo-f193290676.webp) right center/cover no-repeat,#15110C}
-.manif-g div{background:rgba(18,13,8,.55);backdrop-filter:blur(6px);padding:18px 18px 4px;border-radius:0 0 12px 12px}
-.cinta-m{background-image:var(--grano)}
 @media (max-width:900px){
   .reservas{background:linear-gradient(180deg,rgba(14,11,8,.9),rgba(14,11,8,.97)),url(img/photo-f36666747-960.webp) center/cover no-repeat,var(--tinta)}
-  .manif{background:linear-gradient(180deg,rgba(18,13,8,.78),#120d08 70%),url(img/photo-f193290676-960.webp) center top/cover no-repeat,#15110C}
 }
 
 /* ---- escaparate del inicio con fotos ---- */
-.carta3d .foto-c{position:absolute;inset:0;overflow:hidden}
-.carta3d .foto-c img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.carta3d .foto-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,8,0) 35%,rgba(14,11,8,.92) 88%)}
-.carta3d .nom,.carta3d .pre,.carta3d .sello-c{z-index:1}
-.carta3d.p1:hover .foto-c img{transform:scale(1.06)}
-.carta3d .ver-c{position:relative;z-index:1;font-size:12.5px;font-weight:700;color:#e9dcc6;margin-top:4px}
 
 /* ---- tarjetas de la carta ---- */
 .prod .img{aspect-ratio:4/3.25;background:#1a120b}
@@ -711,7 +592,7 @@ dialog{margin:auto}
 /* ---- locales ---- */
 .lista-loc{display:grid;gap:12px;align-content:start}
 .loc{display:block;cursor:pointer;padding:18px 20px}
-.loc[data-sel="true"]{border-color:var(--tinta);box-shadow:inset 5px 0 0 var(--oro),0 14px 30px -18px rgba(0,0,0,.4)}
+
 .loc .loc-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .loc .est{grid-column:auto;grid-row:auto;white-space:nowrap}
 .loc .dir{display:block;margin-top:2px}
@@ -790,28 +671,7 @@ dialog{margin:auto}
 .chip-loc.sin-local{background:var(--oro);color:var(--sobre-oro);border-color:var(--oro)}
 
 /* portada */
-.hero-loc{padding:30px 0 0;isolation:isolate}
-.hero-loc::before,.hero-loc::after{display:none}
-.hero-fondo{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero-fondo img{width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.8;filter:saturate(1.15) contrast(1.05);transform:scale(1.06);animation:respira 18s ease-in-out infinite alternate}
-.hero-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tinta) 8%,rgba(14,11,8,.78) 45%,rgba(14,11,8,.35) 100%),linear-gradient(0deg,var(--tinta) 4%,rgba(14,11,8,0) 45%)}
-@keyframes respira{to{transform:scale(1.14) translate(-1.5%,1%)}}
-.hero-g2{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
-.hero-g2>*{min-width:0}
-.hero-loc h1{font-size:clamp(56px,6.6vw,100px);line-height:.86}
-.hero-loc h1 span:nth-child(2) i{color:var(--oro);animation-delay:.12s}
-.hero-loc .lead{margin:16px 0 18px;font-size:18px}
-.premio-3d{display:flex;align-items:center;gap:14px;max-width:470px;background:rgba(255,255,255,.06);border:1px solid rgba(245,179,1,.35);border-radius:16px;padding:10px 16px 10px 10px;animation:aparece .8s .7s both}
-.premio-3d img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.premio-3d p{font-size:14.5px;color:#D8CDBB;line-height:1.4}
-.premio-3d strong{color:#fff}
-.hero-3d{position:relative;display:grid;place-items:center;min-height:0;margin:-20px 0 -40px}
-.hero-3d .halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.42),rgba(224,48,30,.12) 45%,transparent 68%);filter:blur(8px)}
-.flota3d{position:relative;width:min(430px,100%);filter:drop-shadow(0 40px 40px rgba(0,0,0,.55));animation:flota3d 6s ease-in-out infinite,entra3d 1.1s cubic-bezier(.2,.9,.2,1) both}
-.sombra3d{position:absolute;bottom:4%;width:52%;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);animation:sombra3d 6s ease-in-out infinite}
-@keyframes flota3d{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
-@keyframes sombra3d{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
-@keyframes entra3d{from{opacity:0;transform:translateY(60px) scale(.85) rotate(-8deg)}}
+
 .elegir{position:relative;padding:34px 0 54px}
 .elegir-cab{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .elegir-cab .t{font-size:clamp(34px,3.6vw,48px);color:#fff}
@@ -824,19 +684,10 @@ dialog{margin:auto}
 .loc-h:hover img{transform:scale(1.06);filter:brightness(.75) saturate(1.2)}
 .loc-h[aria-pressed="true"]{border-color:var(--oro);box-shadow:0 0 0 4px rgba(245,179,1,.25),0 24px 40px -18px rgba(0,0,0,.8)}
 .loc-h .est{position:absolute;top:12px;left:12px;z-index:1;background:rgba(14,11,8,.72);backdrop-filter:blur(6px);font-size:12.5px;padding:5px 10px}
-.loc-h-txt{position:absolute;left:16px;right:16px;bottom:52px;z-index:1;display:flex;flex-direction:column}
-.loc-h-txt b{font-family:var(--f-titulo);font-weight:400;font-size:28px;line-height:.95;text-transform:uppercase}
-.loc-h-txt small{color:#CFC5B5;font-size:14px;margin-top:2px}
-.loc-h-ir{position:absolute;left:16px;bottom:14px;z-index:1;font-weight:800;font-size:14px;background:#fff;color:var(--tinta);border-radius:999px;padding:6px 14px;transition:background .25s}
-.loc-h:hover .loc-h-ir{background:var(--oro)}
-.loc-h[aria-pressed="true"] .loc-h-ir{background:var(--oro);color:var(--sobre-oro)}
 
 /* novedades y estrellas */
 .destacados{background:radial-gradient(90% 70% at 100% 0%,#FFE7A8 0%,rgba(255,231,168,0) 60%),linear-gradient(180deg,#FFFBF2,#F7EEDC);overflow:hidden}
-.ingr{position:absolute;pointer-events:none;user-select:none;z-index:0}
-.ingr-a{width:min(820px,62vw);right:-210px;top:-150px;opacity:.6;transform:rotate(8deg);filter:blur(1.5px) saturate(1.1);-webkit-mask-image:radial-gradient(70% 70% at 75% 30%,#000 35%,transparent 80%);mask-image:radial-gradient(70% 70% at 75% 30%,#000 35%,transparent 80%)}
 .destacados .env{position:relative;z-index:1}
-.destacados .kicker{color:#B57E00}
 .loc-estado{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .loc-estado .btn{padding:10px 16px;font-size:14.5px}
 .dest-g{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch}
@@ -856,7 +707,7 @@ dialog{margin:auto}
 .tambien{margin-top:14px;font-size:14.5px;color:#B9AE9E}
 .tambien button{color:var(--oro);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .estrellas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.est-tit{grid-column:1/-1;font-family:var(--f-titulo);font-size:34px;text-transform:uppercase;line-height:1}
+.est-tit{grid-column:1/-1;font-family:var(--f-titulo);font-size:34px;line-height:.8}
 .estrella-c{background:var(--papel);border:1px solid var(--linea);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s}
 .estrella-c:hover{transform:translateY(-3px);box-shadow:0 20px 34px -20px rgba(14,11,8,.5)}
 .estrella-c img{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform .6s}
@@ -867,8 +718,6 @@ dialog{margin:auto}
 
 /* combos */
 .combos{background:var(--oro);color:var(--sobre-oro);overflow:hidden}
-.combos .marca-agua{right:-20px;top:10px;-webkit-text-stroke:2px rgba(26,16,0,.12)}
-.combos .kicker{color:var(--sobre-oro)}
 .combos .intro{color:#4A3600}
 .combos-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
 .combo{background:var(--papel);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 26px 50px -30px rgba(26,16,0,.7);transition:transform .35s cubic-bezier(.2,.9,.2,1)}
@@ -989,11 +838,8 @@ dialog{margin:auto}
   .loc-h{height:200px}
 }
 @media (max-width:900px){
-  .hero-g2{grid-template-columns:1fr}
-  .hero-3d{min-height:0;order:-1;max-width:340px;margin:0 auto -10px}
   .dest-g,.truck-g{grid-template-columns:1fr}
   .combos-g{grid-template-columns:1fr}
-  .ingr-a{width:520px;right:-240px;top:-90px;opacity:.35}
 }
 @media (max-width:620px){
   .locs-h{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
@@ -1008,96 +854,205 @@ dialog{margin:auto}
   .nov-txt{padding:0 18px 20px}
 }
 @media (max-width:440px){.chip-loc{display:none}}
-@media (max-width:620px){.hero-3d{display:none}.hero-loc .lead{font-size:16px;margin:12px 0 14px}.premio-3d{padding:6px 12px 6px 6px}.premio-3d img{width:46px;height:46px}.premio-3d{margin-bottom:26px}.hero-loc .kicker{letter-spacing:.12em;font-size:12px}.premio-3d p{font-size:13px}.elegir{padding-top:6px}.elegir-cab{flex-wrap:nowrap;align-items:center}.elegir-cab .t{font-size:30px}.cerca{padding:8px 12px;font-size:13.5px;white-space:nowrap}}
+@media (max-width:620px){.elegir{padding-top:6px}.elegir-cab{flex-wrap:nowrap;align-items:center}.elegir-cab .t{font-size:30px}.cerca{padding:8px 12px;font-size:13.5px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){
-  .hero-fondo img,.flota3d,.sombra3d,.tag-n{animation:none}
+  .tag-n{animation:none}
 }
-.aviso-demo{position:relative;z-index:200;background:#1f6feb;color:#fff;font:600 13px/1.4 Archivo,system-ui,sans-serif;text-align:center;padding:7px 14px}
+
+/* =================== v5 «La melena»: colores planos, letra Bowlby One, cabecera en una fila y la portada LION =================== */
+:root{--radio:10px;--radio-g:18px;--fondo:var(--crema);--sobre:var(--tinta);--cab:72px}
+body{background:var(--crema);transition:background-color .25s}
+body[data-p="inicio"],body[data-p="combos"]{--fondo:var(--oro)}
+body[data-p="reservar"],body[data-p="taller"],body[data-p="foodtruck"],body[data-p="dudas"]{--fondo:var(--tinta);--sobre:#fff}
+/* la letra lleva size-adjust: el interlineado se cuenta sobre el tamaño sin ajustar, por eso es menor que 1 */
+h1,h2,h3,.t{text-transform:none;letter-spacing:-.012em;line-height:.72}
+h2{font-size:clamp(52px,6.8vw,104px);text-wrap:balance;max-width:15ch}
+.donde{display:block;font-weight:800;font-size:16px;margin-bottom:8px}.donde:empty{display:none}
+.intro{font-size:18px;max-width:52ch;text-wrap:pretty}
+.claro,.capa,.destacados{background:var(--crema)!important}.oscuro,.oscuro:not(.reservas),.reservas,.truck{background:var(--tinta)!important}
+.sec{padding:clamp(56px,7vw,104px) 0}
+.btn{box-shadow:none!important;transition:background-color .15s,color .15s,transform .15s ease-out}.btn:active{transform:scale(.96)}
+.btn.borde:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.enlace{color:inherit;min-height:44px;display:inline-flex;align-items:center;font-size:16px}.enlace:hover{color:inherit;text-decoration-thickness:2px}
+
+/* cabecera: del color de la pantalla que se está viendo */
+.cab{background:var(--fondo);color:var(--sobre);border:0;transition:background-color .25s,color .25s}
+.cab .env{width:min(1480px,100% - 48px)}.cab-1{height:72px;gap:18px}
+.logo{gap:10px}.logo b{font-size:27px;letter-spacing:-.02em;white-space:nowrap}
+.logo .escudo{--e1:var(--oro);--e2:var(--tinta);width:42px;height:42px;border-radius:50%;background:var(--e2)}.logo .escudo svg{width:40px}
+body[data-p="reservar"] .escudo,body[data-p="taller"] .escudo,body[data-p="foodtruck"] .escudo,body[data-p="dudas"] .escudo{--e1:var(--tinta);--e2:var(--oro)}
+.logo .escudo path:first-child{fill:var(--e1)}.logo .escudo circle:nth-of-type(1){fill:var(--e2)}.logo .escudo circle:nth-of-type(n+2){fill:var(--e1)}.logo .escudo path:last-child{stroke:var(--e1)}
+.logo:hover .escudo{transform:rotate(-14deg)}
+.logo .escudo.ruge{animation:escudoRuge .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes escudoRuge{30%{transform:scale(1.28) rotate(-16deg)}60%{transform:scale(1.1) rotate(9deg)}}
+.cab-2{border:0;flex:1;min-width:0}
+.cab-2 ul{height:auto;gap:2px;justify-content:center}
+.cab-2 a{padding:10px 11px;font-size:15.5px;font-weight:700;border:0;border-radius:var(--radio);text-underline-offset:7px;text-decoration-thickness:3px}
+.cab-2 a:hover,.cab-2 a.activo{color:inherit;background:none;text-decoration:underline;text-decoration-thickness:3px}
+.cab-acc{gap:8px}
+.pastilla{border-radius:var(--radio);height:46px;padding:0 13px;border:2px solid color-mix(in srgb,currentColor 24%,transparent);transition:border-color .15s,background-color .15s,transform .15s ease-out}
+.pastilla:hover{border-color:currentColor}.pastilla:active{transform:scale(.96)}
+.pastilla.pedido,.chip-loc.sin-local{background:none;color:inherit;border-color:color-mix(in srgb,currentColor 24%,transparent)}
+.pastilla.pedido{background:var(--sobre);color:var(--fondo);border-color:transparent}
+.contador{background:var(--ketchup);color:#fff}
+#abrirMisRes .txt{display:none}.chip-loc{max-width:170px}
+.buscador{margin:0;flex:0 1 400px;color:var(--tinta)}
+.buscador input{background:#fff;color:var(--tinta);border:2px solid var(--linea);border-radius:var(--radio);height:52px}.buscador input::placeholder{color:#6E6253}.buscador input:focus{border-color:var(--tinta)}
+.buscador button{border-radius:8px;width:42px;height:42px;background:var(--tinta)}.buscador button svg{stroke:#fff}
+.sugerencias{top:58px;z-index:40;box-shadow:0 18px 40px -16px #0e0b0866}.sugerencias button{position:static;width:100%;height:auto;border-radius:0;background:none}
+
+/* la portada: LION de lado a lado. --D es el diámetro de la melena y todo lo demás sale de él */
+.hero{background:var(--oro);color:var(--tinta);overflow:clip;padding:0}
+.leon-escena{--D:clamp(300px,min(42.5vw,100svh - 326px),760px);--ruge:0;position:relative;isolation:isolate;padding:calc(var(--D)*.045) 0 calc(var(--D)*.03);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.leon-escena.sobre-cara{cursor:pointer}
+.hero h1.lema{display:flex;justify-content:center;align-items:center;height:calc(var(--D)*1.02);font-size:calc(var(--D)*1.17);line-height:.8;letter-spacing:0;white-space:nowrap}
+.li{display:inline-flex}.lt{display:inline-block;overflow:visible;padding:0;margin:0;transform-origin:50% 60%}
+.l1{transform:translate(calc(var(--ruge)*-5%),0) rotate(calc(var(--ruge)*-5deg)) scaleY(calc(1 + var(--ruge)*.05))}
+.l2{transform:translate(calc(var(--ruge)*-9% + var(--tiembla,0)*1px),0) rotate(calc(var(--ruge)*-8deg)) scaleY(calc(1 + var(--ruge)*.05))}
+.l3{transform:translate(calc(var(--ruge)*6% - var(--tiembla,0)*1px),0) rotate(calc(var(--ruge)*6deg)) scaleY(calc(1 + var(--ruge)*.05))}
+.leon{position:relative;flex:none;width:var(--D);height:var(--D);margin:0 calc(var(--D)*-.045)}
+.cara{position:absolute;left:23%;top:23.5%;width:54%;z-index:2}
+.cara img{position:relative;width:100%;height:auto;max-width:none}#leonPan{z-index:2;transform-origin:50% 90%}#leonBase{margin-top:-13.6%}
+.boca{position:absolute;left:50%;top:14%;width:85%;height:33%;border-radius:46% 46% 50% 50%/42% 42% 58% 58%;transform:translateX(-50%) scaleY(0);transform-origin:50% 84%;background:radial-gradient(34% 40% at 50% 88%,#C9362A 0 72%,#8f1d13 98%,#0000 100%),radial-gradient(closest-side,#1d0602 40%,#3d1106 100%)}
+.melena{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.elegir{padding:0 0 34px}
+.elegir-cab{align-items:flex-end;margin-bottom:18px;gap:16px 40px}
+.elegir-cab .t{color:inherit;font-size:clamp(40px,3.9vw,64px);line-height:.74;max-width:none}
+.ruge-c{display:flex;align-items:center;gap:16px}.ruge-c p{font-weight:600;font-size:16px;max-width:24ch;line-height:1.3;order:-1;text-align:right}
+#ruge{touch-action:none;user-select:none;-webkit-user-select:none}
+/* los cuatro locales: nombre grande y si está abierto. Sin fotos de ejemplo que no dicen nada del local */
+.locs-h{gap:0;border-top:3px solid var(--tinta)}
+.loc-h{height:auto;border:0;border-radius:0;background:none;color:inherit;overflow:visible;animation:none;display:grid;align-content:start;gap:2px;padding:16px 18px 18px;border-left:3px solid var(--tinta);transition:background-color .15s,color .15s}
+.loc-h:first-child{border-left:0}
+.loc-h b{font:400 clamp(32px,2.6vw,42px)/.78 var(--f-titulo);letter-spacing:-.01em}
+.loc-h small{font-size:16px;font-weight:600}
+.loc-h .est,.loc-estado .est{position:static;background:none;backdrop-filter:none;padding:0;color:inherit;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-top:8px}
+.vacio-3d{animation:none}.est i{animation:none!important;width:10px;height:10px;border-radius:50%;background:var(--pepinillo);flex:none}.est.cerrado i{background:none;box-shadow:inset 0 0 0 2.5px currentColor}
+.loc-h:hover,.loc-h[aria-pressed="true"]{transform:none;box-shadow:none;border-color:var(--tinta);background:var(--tinta);color:var(--oro)}
+.loc-h::after,.loc-h::before{display:none}.loc-h:active{background:#2b231a}
+.elegir-pie{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 32px;margin-top:12px;font-size:16px}.elegir-pie p a{font-weight:800}
+.cerca{color:inherit;padding:0;font-size:16px}.cerca[disabled]{opacity:.5}
+
+/* novedades y combos */
+.cab-sec{margin-bottom:clamp(28px,4vw,56px)}
+.novedad{border-radius:var(--radio-g);box-shadow:none}.nov-foto::after{display:none}.nov-txt{margin-top:0;padding-top:24px}
+.tag-n{animation:none;box-shadow:none;border-radius:8px;font-size:15px}.estrella-c{border:0;border-radius:var(--radio-g);background:#fff}.estrella-c:hover{transform:none;box-shadow:none}.estrella-c .tag-e{border-radius:8px;font-size:14px}.estrella-c .pr{color:var(--tinta)}
+.nov-txt h3{font-size:clamp(48px,5vw,76px)}
+.combo{border-radius:var(--radio-g);box-shadow:none;background:var(--crema)}.combo:hover{transform:none}.combo-img,.es-combo .img,.foto.r3d{background:#F6E3AE!important}.combo-img img,.foto.r3d{object-fit:cover;padding:0}.combo.top .combo-img{background:#2B2013!important}
+.ahorro{transform:none;box-shadow:none;border-radius:8px;font-size:15px}
+/* carta */
+.barra-carta{backdrop-filter:none;background:var(--crema);box-shadow:0 1px 0 var(--linea);border-radius:0;margin-inline:0;padding-inline:0}
+.saltos a{border-radius:8px;border:0;background:#fff}.filtro{border-radius:8px;border-color:transparent;background:#fff}
+.prod{border:0;background:#fff;border-radius:var(--radio-g)}.prod:hover{transform:none;box-shadow:none}.sellos .sello{box-shadow:none;border-radius:8px}
+.bloque-cab{border-bottom-width:3px}.bloque-cab .ico3d{filter:none;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000)}
+/* taller, reservas, locales, food truck, dudas */
+.lienzo{background:var(--oro);border:0}.lienzo .total,.lienzo .nombre-b,.lienzo .kcal b{color:var(--tinta)}.lienzo .total small,.lienzo .kcal{color:#3b2c05}.lienzo .plato{bottom:23%;left:16%;right:16%;background:radial-gradient(closest-side,rgba(60,32,0,.5),transparent)}
+.op{background:#221A12;border-color:transparent}.op[aria-pressed="true"]{background:var(--oro);color:var(--sobre-oro);border-color:var(--oro)}.op[aria-pressed="true"] .mas{color:inherit}.op .mas{font-size:13.5px}
+.ventajas .ic{display:none}.ventajas{gap:0;border-top:1px solid #3a2f22}.ventajas li{padding:14px 0;border-bottom:1px solid #3a2f22}.ventajas span{font-size:16px}.ventajas b{font-size:18px}
+.reservador{box-shadow:none;background:var(--crema)}
+.loc{border:0;background:#fff;border-radius:var(--radio-g)}.loc:hover{transform:none}.loc[data-sel="true"]{box-shadow:inset 0 0 0 3px var(--tinta)}.loc .est{background:none!important;color:inherit!important;padding:0;font-size:14px}.loc .estrella{color:inherit}
+.mapa{border:0;border-radius:var(--radio-g)}.mapa .consent{padding-bottom:128px}.mapa .aviso-mapa{backdrop-filter:none;background:#fff;border:0;box-shadow:none}
+.truck-video{border:0;border-radius:var(--radio-g);box-shadow:none}.truck-video .play{backdrop-filter:none}.truck-datos li{border-top-width:3px}.truck-caps button{border:0}.truck-caps button:hover{transform:none}
+.faq details,.horario td,.faq .contacto-r a{border-color:#3a2f22}
+/* pasar de una pantalla a otra */
+.sig-pant{background:var(--fondo);color:var(--sobre);border-top:3px solid var(--sobre)}.sig-pant a{color:inherit}.sig-pant a small{color:inherit;font-size:15px}.sig-pant a:hover b{color:inherit}
+body[data-p="inicio"] .sig-pant{display:none}
+/* pie, flotantes y avisos */
+.pie{border:0}.pie-grande{color:var(--oro);-webkit-text-stroke:0;font-size:clamp(130px,34vw,560px);line-height:.74;letter-spacing:-.03em;margin:0 0 40px -.04em}
+.ir-panel{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:underline}.ir-panel .pto{width:9px;height:9px;border-radius:50%;background:#8a8070}.ir-panel.vivo .pto{background:#4ade80}
+.flot a,.flot button{border-radius:var(--radio);border:0;box-shadow:none}.flot a:hover,.flot button:hover{transform:none}.flot .f-mas,.f-ia,.f-loc,.flot button.f-ig,.flot button.f-wa{background:var(--tinta)!important;color:#fff!important;border:2px solid #ffffff38!important}.f-ia .punto{display:none}
+.flot{flex-direction:column;gap:8px;transition:transform .2s ease-out}.flot .f-ia,.flot .f-mas{width:50px;padding:0;justify-content:center}.f-ia .txt{display:none}.solo-movil{display:block}
+@media (max-width:700px){.flot{flex-direction:row}.flot.baja{transform:translateY(90px)}}
+.rd-ico.ig,.rd-item.ig .rd-btn{background:#B4286E}.rd-ico.wa,.rd-item.wa .rd-btn{background:#1B7F45}
+.velo,.dlg-redes::backdrop,dialog::backdrop{backdrop-filter:none!important}
+.toast{width:max-content;max-width:calc(100vw - 32px);box-shadow:none;border:2px solid #ffffff38}.toast i{flex:none}
+.cerrar{border-radius:8px}.creditos,.pie-fin{color:#a89d8c}
+
+@media (min-width:1400px){.chip-loc{max-width:230px}}
+@media (max-width:1280px){
+  .cab-1{flex-wrap:wrap;height:auto;padding:10px 0 0;gap:0 12px}
+  .cab-acc{margin-left:auto}
+  .cab-2{order:3;flex:0 0 calc(100% + 48px);margin-inline:-24px}.cab-2 ul{height:48px;justify-content:safe center;padding-inline:13px}.cab-2 a{padding:12px 11px;font-size:16px}
+}
+@media (max-width:900px){
+  .elegir-cab{display:grid;gap:18px}.ruge-c{justify-content:space-between;flex-wrap:wrap}.ruge-c p{order:0;text-align:left}
+  .locs-h{grid-template-columns:1fr 1fr}.loc-h{padding-inline:14px}.loc-h:nth-child(odd){border-left:0}.loc-h:nth-child(n+3){border-top:3px solid var(--tinta)}
+}
+@media (max-width:700px){
+  /* en el móvil la palabra va en dos líneas: LI / ON */
+  .leon-escena{--D:min(61vw,44svh);padding:4px 0 calc(var(--D)*.05)}
+  .hero h1.lema{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;height:auto;font-size:calc(var(--D)*1.42);line-height:.8}
+  .li{grid-column:1/-1;justify-content:center;gap:.05em;height:.52em;align-items:center}
+  .leon{margin:calc(var(--D)*-.1) calc(var(--D)*-.09) 0 calc(var(--D)*-.06)}
+  .cab .env{width:calc(100% - 32px)}.cab-1{gap:0 8px}.cab-2{flex-basis:calc(100% + 32px);margin-inline:-16px}.cab-2 ul{padding-inline:5px;justify-content:flex-start}
+  .logo{gap:7px}.logo b{font-size:clamp(17px,5.6vw,25px)}.logo .escudo{width:36px;height:36px}.logo .escudo svg{width:34px}.cab-acc{gap:6px}
+  .locs-h{display:grid;grid-template-columns:1fr;margin-inline:0;padding:0;overflow:visible}.loc-h{grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;padding:14px 0;border-left:0;border-top:3px solid var(--tinta)}.loc-h:first-child{border-top:0}.loc-h b{font-size:33px}.loc-h small{font-size:15px;text-align:right}.loc-h .est{margin:0;grid-column:1/-1}
+  .loc-h:hover:not([aria-pressed="true"]){background:none;color:inherit}.loc-h[aria-pressed="true"]{padding-inline:12px}
+  .elegir-cab .t{font-size:40px}.ruge-c .btn{width:100%}.chip-loc{display:none}.pastilla{padding:0 11px}
+  .buscador{flex:1 0 100%}
+  .res-g{gap:0}.res-g>div:first-child{display:contents}.res-g h2,.res-g .intro{order:1}.res-g .intro{margin:14px 0 24px}.reservador{order:2;padding:22px 18px}.ventajas{order:3}
+}
+@media (max-width:360px){.prod .kcal-f{display:none}.elegir-cab .t{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.logo .escudo.ruge{animation:none}}
+.aviso-demo{background:var(--tinta);color:#fff;font:600 14px/1.4 Archivo,system-ui,sans-serif;text-align:center;padding:6px 14px}
 .aviso-demo a{color:#fff}
-:root{--cab:150px}@media (max-width:960px){:root{--cab:196px}}@media (max-width:640px){:root{--cab:208px}.aviso-demo{font-size:12px;padding:6px 12px}}
 </style>
 </head>
 <body>
 
 <a class="sr" href="#principal">Saltar al contenido</a>
 
-<div class="barra-top">
-  <div class="aviso-top" id="avisoTop" aria-live="off"></div>
-  <a class="ir-panel" id="irPanel" href="http://localhost:3000/" target="_blank" rel="noopener" title="Panel del restaurante: reservas, pedidos y el bot de WhatsApp (con contraseña)"><span class="pto" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg><span class="txt-largo">Panel del restaurante</span><span class="txt-corto">Panel</span></a>
-</div>
-
 <header class="cab" id="cab">
-<div class="aviso-demo" role="note">Propuesta de web de <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a> para The Lion Burger. No es la web oficial: las reservas y los pedidos son de prueba.</div>
+<div class="aviso-demo" role="note">Propuesta de web de <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a> para The Lion Burger. No es la web oficial: reservas y pedidos son de prueba.</div>
   <div class="env cab-1">
     <a class="logo" href="#inicio">
       <span class="escudo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l3.2 5.6 5.9-2.7-.6 6.4 6.4.4-3.4 5.4 5.4 3.5-5.8 2.6 3 5.7-6.4.2.3 6.4-5.7-3-3.3 5.5-3.3-5.5-5.7 3 .3-6.4-6.4-.2 3-5.7-5.8-2.6 5.4-3.5-3.4-5.4 6.4-.4-.6-6.4 5.9 2.7z" fill="#0E0B08"/><circle cx="24" cy="25" r="9.5" fill="#F5B301"/><circle cx="20.8" cy="23.4" r="1.5" fill="#0E0B08"/><circle cx="27.2" cy="23.4" r="1.5" fill="#0E0B08"/><path d="M21.5 28.2q2.5 2.2 5 0" stroke="#0E0B08" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>
-      <span><b>The Lion Burger</b><small>Hamburguesería · Guadalajara</small></span>
+      <span><b>The Lion Burger</b></span>
     <span class="sr">, ir al inicio</span></a>
-    <div class="buscador" role="search">
-      <label class="sr" for="busca">Buscar en la carta</label>
-      <input id="busca" type="search" role="combobox" placeholder="Busca: bacon, trufa, sin gluten…" aria-label="Buscar en la carta" autocomplete="off" aria-controls="sugerencias" aria-expanded="false">
-      <button type="button" id="buscaBtn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <div class="sugerencias" id="sugerencias" role="listbox"></div>
-    </div>
+    <nav class="cab-2" aria-label="Secciones">
+      <ul id="navSec">
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#novedades">Novedades</a></li>
+        <li><a href="#taller">Arma tu burger</a></li>
+        <li><a href="#reservar">Reservar</a></li>
+        <li><a href="#locales">Locales</a></li>
+        <li><a href="#foodtruck">Food truck</a></li>
+        <li><a href="#dudas">Dudas</a></li>
+      </ul>
+    </nav>
     <div class="cab-acc">
       <button type="button" class="pastilla chip-loc sin-local" id="chipLoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="txt" id="chipLocTxt">Elige local</span></button>
       <button class="pastilla" id="abrirMisRes" aria-label="Mi reserva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="txt">Mi reserva</span></button>
       <button class="pastilla pedido" id="abrirPedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.3 12H6.3z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="txt">Pedido</span><span class="contador" id="contador">0</span><span class="sr"> para recoger: ver mi pedido</span></button>
     </div>
   </div>
-  <nav class="cab-2" aria-label="Secciones">
-    <ul class="env" id="navSec">
-      <li><a href="#inicio" class="activo">Elige local</a></li>
-      <li><a href="#novedades">Novedades</a></li>
-      <li><a href="#combos">Combos</a></li>
-      <li><a href="#carta">Carta</a></li>
-      <li><a href="#reservar">Reservar</a></li>
-      <li><a href="#taller">Arma tu burger</a></li>
-      <li><a href="#foodtruck">Food truck</a></li>
-      <li><a href="#locales">Locales</a></li>
-      <li><a href="#dudas">Dudas</a></li>
-    </ul>
-  </nav>
 </header>
 
 <main id="principal">
 
-<!-- ============ PORTADA: ELIGE TU LOCAL ============ -->
-<section class="hero hero-loc" id="inicio">
-  <div class="hero-fondo" aria-hidden="true"><img src="img/3d-fondo-brasa.webp" srcset="img/3d-fondo-brasa-960.webp 960w, img/3d-fondo-brasa.webp 1920w" sizes="100vw" alt="" fetchpriority="high"></div>
-  <div class="env hero-g2">
-    <div class="hero-txt">
-      <span class="kicker">Hamburguesas a la brasa · 4 locales</span>
-      <h1><span><i>Ruge de hambre.</i></span><span><i>Elige tu Lion.</i></span></h1>
-      <p class="lead">Elige tu local y te enseñamos su carta, sus mesas libres y lo que acaba de salir de la brasa.</p>
-      <div class="premio premio-3d">
-        <img src="img/3d-trofeo-500.webp" alt="" width="64" height="64">
-        <p><strong>Campeones de la II Ruta de la Hamburguesa de Madrid y Alrededores</strong> con la Emmy Lion.</p>
-      </div>
-    </div>
-    <div class="hero-3d" aria-hidden="true">
-      <span class="halo"></span>
-      <img class="flota3d" src="img/3d-burger-hero-960.webp" srcset="img/3d-burger-hero-500.webp 500w, img/3d-burger-hero-960.webp 960w, img/3d-burger-hero.webp 1400w" sizes="(max-width:900px) 70vw, 560px" alt="">
-      <span class="sombra3d"></span>
-    </div>
+<!-- ============ PORTADA: LION, y la O es el león (melena.js) ============ -->
+<section class="hero" id="inicio">
+  <div class="leon-escena" id="leonEscena">
+    <h1 class="lema" aria-label="The Lion Burger"><span class="li" aria-hidden="true"><span class="lt l1">L</span><span class="lt l2">I</span></span><span class="leon" id="leon"><span class="cara"><span class="boca" id="leonBoca"></span><img id="leonPan" src="img/melena-pan.webp" alt="" width="880" height="345" fetchpriority="high" draggable="false"><img id="leonBase" src="img/melena-base.webp" alt="" width="880" height="570" fetchpriority="high" draggable="false"></span></span><span class="lt l3" aria-hidden="true">N</span></h1>
+    <canvas class="melena" id="melena" aria-hidden="true"></canvas>
   </div>
   <div class="env elegir">
     <div class="elegir-cab">
-      <h2 class="t">¿Dónde comes hoy?</h2>
-      <button type="button" class="btn borde cerca" id="masCerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>El más cercano</button>
+      <h2 class="t">Ruge de hambre. <br>¿En qué Lion comes?</h2>
+      <div class="ruge-c"><button type="button" class="btn borde" id="ruge">Mantén pulsado para rugir</button><p id="rugeDice" aria-live="polite">La melena se peina. Y se roba.</p></div>
     </div>
     <div class="locs-h" id="locsHero"></div>
+    <div class="elegir-pie"><button type="button" class="enlace cerca" id="masCerca">Buscar el más cercano</button>
+      <p>Campeones de la II Ruta de la Hamburguesa de Madrid y Alrededores con la <a href="#novedades">Emmy Lion</a>.</p></div>
   </div>
 </section>
 
-<div class="cinta-m" aria-hidden="true"><div id="cinta"></div></div>
-
 <!-- ============ NOVEDADES Y PLATOS ESTRELLA ============ -->
 <section class="sec destacados" id="novedades">
-  <img class="ingr ingr-a" src="img/3d-ingredientes-960.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="env">
     <div class="cab-sec">
-      <div><span class="kicker" id="kNov">Novedades</span><h2>Lo nuevo y lo que más ruge</h2></div>
+      <div><span class="donde" id="kNov"></span><h2>Lo nuevo y lo que más ruge</h2></div>
       <div class="loc-estado" id="locEstado"></div>
     </div>
     <div class="dest-g">
@@ -1109,10 +1064,9 @@ dialog{margin:auto}
 
 <!-- ============ COMBOS ============ -->
 <section class="sec combos" id="combos">
-  <span class="marca-agua" aria-hidden="true">COMBOS</span>
   <div class="env">
     <div class="cab-sec">
-      <div><span class="kicker">Combos</span><h2>Más hambre, menos precio</h2>
+      <div><h2>Más hambre, menos precio</h2>
       <p class="intro">Burger, patatas y bebida juntas salen más baratas. Se piden para recoger, a domicilio o en el local.</p></div>
     </div>
     <div class="combos-g" id="combosG"></div>
@@ -1123,9 +1077,14 @@ dialog{margin:auto}
 <section class="sec capa claro" id="carta">
   <div class="env">
     <div class="cab-sec">
-      <div><span class="kicker" id="kCarta">La carta</span><h2 id="tCarta">La carta</h2>
+      <div><span class="donde" id="kCarta"></span><h2 id="tCarta">La carta</h2>
       <p class="intro">Toca un plato para verlo en grande. Lo añades al pedido para recoger o a domicilio, o reservas mesa justo debajo.</p></div>
-      <a class="enlace" href="#taller">¿Ninguna te convence? Ármala tú</a>
+    <div class="buscador" role="search">
+      <label class="sr" for="busca">Buscar en la carta</label>
+      <input id="busca" type="search" role="combobox" placeholder="Busca: bacon, trufa, sin gluten…" aria-label="Buscar en la carta" autocomplete="off" aria-controls="sugerencias" aria-expanded="false">
+      <button type="button" id="buscaBtn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <div class="sugerencias" id="sugerencias" role="listbox"></div>
+    </div>
     </div>
     <div class="barra-carta" id="barraCarta">
       <nav class="saltos" id="saltos" aria-label="Partes de la carta"></nav>
@@ -1144,17 +1103,15 @@ dialog{margin:auto}
 
 <!-- ============ RESERVAS ============ -->
 <section class="sec oscuro reservas" id="reservar">
-  <span class="marca-agua" aria-hidden="true">MESA</span>
   <div class="env res-g">
     <div>
-      <span class="kicker">Reservas</span>
       <h2>Tu mesa, en cinco toques</h2>
       <p class="intro">Elige local, cuántos sois, día y hora. Te guardamos la mesa 15 minutos y te llega la confirmación por WhatsApp.</p>
       <ul class="ventajas">
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Al momento</b><span>Ves las horas libres de verdad, sin llamar ni esperar.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-4.5-5.7"/></svg></span><div><b>Grupos de hasta 12</b><span>Para más, escríbenos y montamos una mesa larga.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span><div><b>¿Celebráis algo?</b><span>Ponlo en la nota de la reserva y el restaurante te confirma qué puede preparar.</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></span><div><b>Cancela gratis</b><span>Desde «Mi reserva», arriba del todo, cuando quieras.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></span><div><b>Cancela gratis</b><span>Desde el botón del calendario, arriba, cuando quieras.</span></div></li>
       </ul>
     </div>
 
@@ -1219,7 +1176,6 @@ dialog{margin:auto}
 <!-- ============ ARMA TU BURGER ============ -->
 <section class="sec oscuro" id="taller">
   <div class="env taller">
-    <span class="marca-agua" aria-hidden="true">TUYA</span>
     <div class="lienzo" aria-live="polite">
       <span class="nombre-b" id="nombreB">Tu burger</span>
       <svg id="svgTaller" viewBox="0 0 300 300" aria-hidden="true"></svg>
@@ -1229,7 +1185,6 @@ dialog{margin:auto}
       <span class="kcal"><b id="kcalB">0</b>kcal aprox.</span>
     </div>
     <div>
-      <span class="kicker">Arma tu burger</span>
       <h2>Capa a capa, como tú la quieras</h2>
       <p class="intro" style="margin-bottom:30px">Elige pan, carne, queso y extras. La ves montarse en directo y la añades a tu pedido con su precio.</p>
       <div id="opcionesTaller"></div>
@@ -1246,7 +1201,6 @@ dialog{margin:auto}
 <section class="sec truck" id="foodtruck">
   <div class="env truck-g">
     <div class="truck-txt">
-      <span class="kicker">Lion sobre ruedas</span>
       <h2>El food truck de los campeones</h2>
       <p class="intro">La misma brasa, en tu fiesta, boda, evento de empresa o festival. Llegamos, abrimos y en diez minutos sale la primera burger.</p>
       <ul class="truck-datos">
@@ -1275,7 +1229,7 @@ dialog{margin:auto}
 <!-- ============ LOCALES ============ -->
 <section class="sec capa claro" id="locales">
   <div class="env">
-    <div class="cab-sec"><div><span class="kicker">Locales</span><h2>Cuatro guaridas, una carta</h2>
+    <div class="cab-sec"><div><h2>Cuatro guaridas, una carta</h2>
       <p class="intro">Elige el que te pille más cerca. El estado de cada local se actualiza solo según su horario.</p></div></div>
     <div class="loc-g">
       <div class="lista-loc" id="listaLoc"></div>
@@ -1301,25 +1255,10 @@ dialog{margin:auto}
   </div>
 </section>
 
-<!-- ============ MANIFIESTO ============ -->
-<section class="sec manif">
-  <span class="marca-agua" aria-hidden="true">MANADA</span>
-  <div class="env">
-    <span class="kicker">Lo que defendemos</span>
-    <h2>No hacemos comida rápida. Hacemos <em>comida buena</em>, rápido.</h2>
-    <div class="manif-g">
-      <div><h3>Nada congelado</h3><p>La carne se pica cada mañana y las patatas se cortan a mano. Si se acaba, se acaba.</p></div>
-      <div><h3>Gente de aquí</h3><p>Pan de obrador de la provincia y equipo de Guadalajara en los cuatro locales.</p></div>
-      <div><h3>Sin sustos</h3><p>Te decimos qué lleva cada plato. Celíacos y vegetarianos comen igual de bien.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ DUDAS ============ -->
 <section class="sec oscuro faq" id="dudas">
   <div class="env faq-g">
     <div>
-      <span class="kicker">Dudas y contacto</span>
       <h2>Preguntas frecuentes</h2>
       <table class="horario" id="horario" aria-label="Horario"></table>
       <div class="contacto-r">
@@ -1335,15 +1274,15 @@ dialog{margin:auto}
 
 <footer class="pie">
   <div class="env">
-    <div class="pie-grande" aria-hidden="true">THE LION BURGER</div>
+    <div class="pie-grande" aria-hidden="true">Lion</div>
     <div class="pie-cols">
       <div><h4>The Lion Burger</h4><ul><li>C/ Prado Taracena, 8 · Guadalajara</li><li>Bulevar Clara Campoamor, 2 · Guadalajara</li><li><a href="tel:+34949410494">Tel. 949 41 04 94</a></li></ul></div>
       <div><h4>Comer</h4><ul><li><a href="#carta">La carta</a></li><li><a href="#taller">Arma tu burger</a></li><li><a href="#reservar">Reservar mesa</a></li><li><a href="https://glovoapp.com/es/es/guadalajara/stores/the-lion-burger-gdl" target="_blank" rel="noopener">A domicilio</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="privacidad.html#aviso">Aviso legal</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="#" id="pieCookies">Cookies · Configurar</a></li><li><a href="#carta">Alérgenos</a></li></ul></div>
-      <div><h4>Hecho por ImpactWere</h4><p>Web con reservas, pedidos para recoger y asistente por WhatsApp.</p><p style="margin-top:8px"><a href="https://impactwere.github.io/" target="_blank" rel="noopener" style="text-decoration:underline">Quiero una así</a></p></div>
+      <div><h4>Legal</h4><ul><li><a href="privacidad.html#aviso">Aviso legal</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="#" id="pieCookies">Cookies · Configurar</a></li><li><a href="#dudas">Dudas y horario</a></li></ul></div>
+      <div><h4>Hecho por ImpactWere</h4><p>Web con reservas, pedidos para recoger y asistente por WhatsApp.</p><p style="margin-top:8px"><a href="https://impactwere.github.io/" target="_blank" rel="noopener" style="text-decoration:underline">Quiero una así</a></p><p style="margin-top:8px"><a class="ir-panel" id="irPanel" href="http://localhost:3000/" target="_blank" rel="noopener" title="Panel del restaurante: reservas, pedidos y el bot de WhatsApp (con contraseña)"><span class="pto" aria-hidden="true"></span>Panel del restaurante</a></p></div>
     </div>
     <div class="pie-fin"><span>© <span id="anio"></span> The Lion Burger</span><span>Precios con IVA · Pago en el local con tarjeta o efectivo</span></div>
-    <details class="creditos"><summary>Fotos de ejemplo de Wikimedia Commons: autores y licencias</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Red_Robin_Bacon_Cheeseburger.jpg" target="_blank" rel="noopener">Red Robin International</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bacon_cheeseburger_made_in_Germany_(26605290237).jpg" target="_blank" rel="noopener">Stefan Muth from Endingen Am Kaiserstuhl, Deutschland</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Jalapeno_cheeseburger.jpg" target="_blank" rel="noopener">jeffreyw</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Wagyu_Burger_at_Burgers_and_Wine.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Charcoal_Burger_-_New_Orleans.jpg" target="_blank" rel="noopener">Infrogmation of New Orleans</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Triple_hamburger_with_bacon,_cheese_and_fried_egg_(2977440787).jpg" target="_blank" rel="noopener">David Pursehouse from Kawasaki, Japan</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Homemade_cheeseburger.jpg" target="_blank" rel="noopener">Thogru</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Veggie_burger_on_plate_(Unsplash).jpg" target="_blank" rel="noopener">Markus Spiske markusspiske</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Truffle_oil_french_fries_(33024792848).jpg" target="_blank" rel="noopener">Tony Webster from Minneapolis, Minnesota, United States</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Chili_cheese_fries_mexico.jpg" target="_blank" rel="noopener">Ambed888</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Buffalo_Burgers_Buffalo_Chicken_Wings_(36082467922).jpg" target="_blank" rel="noopener">Willis Lam</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Los_mas_esperados_en_las_fiestas_Teque%C3%B1os.jpg" target="_blank" rel="noopener">Rodolfo pimentel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Nachos_at_%22Taco_Pado%22_(Puerto_Iguaz%C3%BA,_Misiones,_Argentina).jpg" target="_blank" rel="noopener">Horacio Cambeiro</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cookie_stack.jpg" target="_blank" rel="noopener">Lisa Fotios</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg" target="_blank" rel="noopener">zingyyellow</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Susu_kocok_vanila.jpg" target="_blank" rel="noopener">Ardfeb</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Coca-Cola_at_restaurant_Fylla%27s.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Glass_of_beer_at_restaurant_Ved.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lemonade_2.jpg" target="_blank" rel="noopener">Shisma</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Lime_juice,_Lemonade,_Limeade.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Meat_fillets_being_grilled.jpg" target="_blank" rel="noopener">Manuel QC</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Langer%27s_Delicatessen-Restaurant_%E2%80%94_704_S._Alvarado_Street_%E2%80%94_Los_Angeles_-_Flickr_-_dalecruse.jpg" target="_blank" rel="noopener">Dale Cruse - 11M SF views from San Francisco, CA, USA</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li></ul></details>
+    <details class="creditos"><summary>Fotos de ejemplo de Wikimedia Commons: autores y licencias. La hamburguesa y las patatas de la portada son imágenes de IA (GPT)</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Red_Robin_Bacon_Cheeseburger.jpg" target="_blank" rel="noopener">Red Robin International</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bacon_cheeseburger_made_in_Germany_(26605290237).jpg" target="_blank" rel="noopener">Stefan Muth from Endingen Am Kaiserstuhl, Deutschland</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Jalapeno_cheeseburger.jpg" target="_blank" rel="noopener">jeffreyw</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Wagyu_Burger_at_Burgers_and_Wine.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Charcoal_Burger_-_New_Orleans.jpg" target="_blank" rel="noopener">Infrogmation of New Orleans</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Triple_hamburger_with_bacon,_cheese_and_fried_egg_(2977440787).jpg" target="_blank" rel="noopener">David Pursehouse from Kawasaki, Japan</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Homemade_cheeseburger.jpg" target="_blank" rel="noopener">Thogru</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Veggie_burger_on_plate_(Unsplash).jpg" target="_blank" rel="noopener">Markus Spiske markusspiske</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Truffle_oil_french_fries_(33024792848).jpg" target="_blank" rel="noopener">Tony Webster from Minneapolis, Minnesota, United States</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Chili_cheese_fries_mexico.jpg" target="_blank" rel="noopener">Ambed888</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Buffalo_Burgers_Buffalo_Chicken_Wings_(36082467922).jpg" target="_blank" rel="noopener">Willis Lam</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Los_mas_esperados_en_las_fiestas_Teque%C3%B1os.jpg" target="_blank" rel="noopener">Rodolfo pimentel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Nachos_at_%22Taco_Pado%22_(Puerto_Iguaz%C3%BA,_Misiones,_Argentina).jpg" target="_blank" rel="noopener">Horacio Cambeiro</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cookie_stack.jpg" target="_blank" rel="noopener">Lisa Fotios</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg" target="_blank" rel="noopener">zingyyellow</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Susu_kocok_vanila.jpg" target="_blank" rel="noopener">Ardfeb</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Coca-Cola_at_restaurant_Fylla%27s.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Glass_of_beer_at_restaurant_Ved.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lemonade_2.jpg" target="_blank" rel="noopener">Shisma</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Lime_juice,_Lemonade,_Limeade.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Meat_fillets_being_grilled.jpg" target="_blank" rel="noopener">Manuel QC</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Langer%27s_Delicatessen-Restaurant_%E2%80%94_704_S._Alvarado_Street_%E2%80%94_Los_Angeles_-_Flickr_-_dalecruse.jpg" target="_blank" rel="noopener">Dale Cruse - 11M SF views from San Francisco, CA, USA</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li></ul></details>
   </div>
 </footer>
 
@@ -1378,7 +1317,7 @@ dialog{margin:auto}
 
 <!-- Asistente -->
 <div class="chat" id="chat" role="dialog" aria-label="Asistente de The Lion Burger" aria-hidden="true" inert>
-  <div class="chat-cab"><span class="av"><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="10" fill="#0E0B08"/><circle cx="21" cy="24" r="1.4" fill="#F5B301"/><circle cx="27" cy="24" r="1.4" fill="#F5B301"/><path d="M22 28q2 2 4 0" stroke="#F5B301" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><div><b>Leo, de The Lion Burger</b><small>● Contesta al momento</small></div><button class="cerrar" id="cerrarChat" aria-label="Cerrar asistente">×</button></div>
+  <div class="chat-cab"><span class="av"><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="10" fill="#0E0B08"/><circle cx="21" cy="24" r="1.4" fill="#F5B301"/><circle cx="27" cy="24" r="1.4" fill="#F5B301"/><path d="M22 28q2 2 4 0" stroke="#F5B301" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><div><b>Leo, de The Lion Burger</b><small>Contesta al momento</small></div><button class="cerrar" id="cerrarChat" aria-label="Cerrar asistente">×</button></div>
   <div class="hilo" id="hilo" aria-live="polite"></div>
   <div class="temas" id="temas"></div>
   <form id="formChat"><label class="sr" for="msg">Escribe tu pregunta</label><input id="msg" placeholder="Escribe tu pregunta…" autocomplete="off"><button aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
@@ -1485,7 +1424,7 @@ const NEGOCIO = {
     ["¿Puedo pedir para recoger?","Sí. Añade lo que quieras a tu pedido, elige local y hora, y te lo tenemos listo en bolsa. Pagas al recogerlo."],
     ["¿Hacéis envío a domicilio?","Sí. En «Pedido» elige «A domicilio» y escribe tu código postal: llegamos a Guadalajara, Azuqueca y Alcalá, y el envío es gratis desde 35 €. También estamos en Glovo."],
     ["¿Puedo celebrar un cumpleaños?","Claro. Marca «Cumpleaños» al reservar y preparamos la mesa. Para grupos de más de 12, llámanos."],
-    ["¿Cómo cancelo o cambio mi reserva?","Pulsa «Mi reserva» arriba del todo, o escríbenos por WhatsApp con tu código de reserva."],
+    ["¿Cómo cancelo o cambio mi reserva?","Pulsa el botón del calendario, arriba, o escríbenos por WhatsApp con tu código de reserva."],
     ["¿Se puede ir con perro?","En las terrazas sí. Dentro solo perros de asistencia."]
   ]
 };
@@ -1573,18 +1512,11 @@ const ICONOS = {
 };
 const dibujoSVG = p => p.capas ? `<svg viewBox="0 0 300 300" aria-hidden="true">${burgerSVG(p.capas)}</svg>` : `<svg viewBox="0 0 220 220" aria-hidden="true">${ICONOS[p.ico]||""}</svg>`;
 
-/* ------------------ barra de aviso ------------------ */
-(() => {
-  const msgs = ["Reserva online en 1 minuto · Mesa guardada 15 minutos","Pide para recoger y sáltate la cola","Pan sin gluten en todas las burgers (+1 €)","Campeones de la II Ruta de la Hamburguesa"];
-  const cont = $("#avisoTop"); let i = 0;
-  cont.innerHTML = msgs.map((m,k) => `<span class="${k? "espera":""}">${m}</span>`).join("");
-  const spans = cont.querySelectorAll("span");
-  if (!reduce) setInterval(() => {
-    const a = spans[i]; i = (i+1)%msgs.length; const b = spans[i];
-    a.className = "fuera"; b.className = "";
-    setTimeout(() => a.className = "espera", 600);
-  }, 3800);
-})();
+/* la altura de la cabecera cambia con el ancho (y con el aviso de demostración): todo lo que se queda pegado debajo la usa */
+new ResizeObserver(() => document.documentElement.style.setProperty("--cab", $("#cab").offsetHeight + "px")).observe($("#cab"));
+
+/* en el móvil, los botones flotantes se apartan al bajar y vuelven al subir */
+{ let y0 = 0; addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - y0) < 12) return; $(".flot").classList.toggle("baja", y > y0 && y > 160); y0 = y; }, { passive:true }); }
 
 /* ------------------ navegación activa ------------------ */
 /* ------------------ fotos y ficha ampliada de cada plato ------------------ */
@@ -1628,7 +1560,7 @@ function abrirFicha(id, lista){
 function pintarFicha(){
   const p = prodPor(ficha.id); if (!p) return;
   $("#pFoto").innerHTML = (FOTOS[p.id] ? fotoHTML(p, "(max-width:820px) 100vw, 560px", true) : `<div style="position:absolute;inset:0;display:grid;place-items:center">${dibujoSVG(p)}</div>`)
-    + (p.sello ? `<span class="sello ${p.nueva?"nuevo":""}">${p.nueva?"✦ ":""}${esc(p.sello)}</span>` : "") + `<span class="fp-precio">${euro(p.p)}</span>`;
+    + (p.sello ? `<span class="sello ${p.nueva?"nuevo":""}">${esc(p.sello)}</span>` : "") + `<span class="fp-precio">${euro(p.p)}</span>`;
   $("#pCat").textContent = `${p.cat}${p.kcal ? ` · ${p.kcal} kcal` : ""}${p.compartir ? " · Para compartir" : ""}`;
   $("#pNom").textContent = p.n;
   $("#pDesc").textContent = p.d;
@@ -1680,7 +1612,7 @@ const ICO_MOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const secciones = ["inicio","novedades","combos","carta","reservar","taller","foodtruck","locales","dudas"];
 const NOMBRE_PANT = {inicio:"Elige local",novedades:"Novedades",combos:"Combos",carta:"La carta",reservar:"Reservar mesa",taller:"Arma tu burger",foodtruck:"Food truck",locales:"Locales",dudas:"Dudas y contacto"};
 const PRINCIPAL = $("#principal");
-// Cada bloque de <main> pertenece a la última pantalla con id que va antes (la cinta, a inicio; el manifiesto, a locales)
+// Cada bloque de <main> pertenece a la última pantalla con id que va antes
 (() => { let ult = "inicio"; [...PRINCIPAL.children].forEach(el => { if (secciones.includes(el.id)) ult = el.id; el.dataset.p = ult; }); })();
 const sigPant = document.createElement("nav");
 sigPant.className = "sig-pant"; sigPant.setAttribute("aria-label", "Otras pantallas");
@@ -1689,7 +1621,7 @@ function pantallaDe(el){ while (el && el.parentElement !== PRINCIPAL) el = el.pa
 let pantalla = null;
 function mostrar(p, { historial = "push" } = {}){
   if (!secciones.includes(p)) p = "inicio";
-  const nueva = p !== pantalla; pantalla = p;
+  const nueva = p !== pantalla; pantalla = p; document.body.dataset.p = p;
   [...PRINCIPAL.children].forEach(el => { el.hidden = el.dataset.p !== p; });
   if (nueva && !reduce){ PRINCIPAL.classList.remove("entra"); void PRINCIPAL.offsetWidth; PRINCIPAL.classList.add("entra"); }
   const ul = $("#navSec");
@@ -1699,6 +1631,7 @@ function mostrar(p, { historial = "push" } = {}){
     if (on){ a.setAttribute("aria-current", "page"); ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" }); }
     else a.removeAttribute("aria-current");
   });
+  if (p === "inicio") ul.scrollTo({ left: 0 });
   const i = secciones.indexOf(p), ant = secciones[i - 1], sig = secciones[i + 1];
   sigPant.innerHTML = `<div class="env">${ant ? `<a class="ant" href="#${ant}"><small>Anterior</small><b>${NOMBRE_PANT[ant]}</b></a>` : "<span></span>"}${sig ? `<a class="sig" href="#${sig}"><small>Siguiente</small><b>${NOMBRE_PANT[sig]}</b></a>` : ""}</div>`;
   if (historial === "push" && location.hash !== "#" + p) history.pushState(null, "", "#" + p);
@@ -1735,13 +1668,10 @@ function estadoLocTxt(){
 }
 function pintarLocsHero(){
   const ab = abiertoAhora(), est = estadoLocTxt();
-  $("#locsHero").innerHTML = NEGOCIO.locales.map((l, i) => { const f = fotoLoc(l.id); return `
-    <button type="button" class="loc-h" data-loc="${l.id}" aria-pressed="${l.id === localSel}" style="--i:${i}">
-      ${f ? `<img src="${fotoSrc(f, 500)}" srcset="${fotoSrc(f, 500)} 500w, ${fotoSrc(f, 960)} 960w" sizes="(max-width:620px) 74vw, 300px" alt="" loading="lazy">` : ""}
-      <span class="est ${ab ? "" : "cerrado"}"><i></i>${est}</span>
-      <span class="loc-h-txt"><b>${esc(l.nombre)}</b><small>${esc(l.ciudad)}</small></span>
-      <span class="loc-h-ir">${l.id === localSel ? "Tu local ✓" : "Ver su carta"}</span>
-    </button>`; }).join("");
+  $("#locsHero").innerHTML = NEGOCIO.locales.map(l => `
+    <button type="button" class="loc-h" data-loc="${l.id}" aria-pressed="${l.id === localSel}">
+      <b>${esc(l.nombre)}</b><small>${esc(l.ciudad)}</small><span class="est ${ab ? "" : "cerrado"}"><i></i>${l.id === localSel ? "Tu local · " : ""}${est}</span>
+    </button>`).join("");
   $$("#locsHero .loc-h").forEach(b => b.onclick = () => elegirLocal(b.dataset.loc, true));
 }
 function pintarCabLocal(){
@@ -1749,7 +1679,7 @@ function pintarCabLocal(){
   chip.classList.toggle("sin-local", !l);
   $("#chipLocTxt").textContent = l ? l.nombre : "Elige local";
   chip.setAttribute("aria-label", l ? `${l.nombre}: tu local, cambiar de local` : "Elige local");
-  $("#kNov").textContent = l ? `Novedades en ${l.nombre}` : "Novedades";
+  $("#kNov").textContent = l ? `En ${l.nombre}` : "";
   $("#locEstado").innerHTML = l
     ? `<span class="est ${abiertoAhora() ? "" : "cerrado"}"><i></i>${estadoLocTxt()}</span><button type="button" class="btn negro" id="resAqui">Reservar mesa aquí</button><button type="button" class="enlace" id="cambiarLoc">Cambiar de local</button>`
     : `<button type="button" class="btn negro" id="cambiarLoc">Elige tu local</button>`;
@@ -1800,13 +1730,13 @@ function pintarDestacados(){
   const est = NEGOCIO.carta.filter(p => p.top && p.cat !== "Combos").slice(0, 4);
   const lista = [nv.id, ...nuevas.slice(1).map(p => p.id), ...est.map(p => p.id)];
   $("#novedad").innerHTML = `
-    <div class="nov-foto">${fotoHTML(nv, "(max-width:900px) 92vw, 680px", true)}<span class="tag-n">✦ Nuevo</span></div>
+    <div class="nov-foto">${fotoHTML(nv, "(max-width:900px) 92vw, 680px", true)}<span class="tag-n">Nueva</span></div>
     <div class="nov-txt"><h3>${esc(nv.n)}</h3><p>${esc(nv.d)}</p>
       <div class="nov-pie"><span class="pr">${euro(nv.p)}</span><button type="button" class="btn" data-anadir-n="${nv.id}">Añadir al pedido</button><button type="button" class="btn borde" data-ver="${nv.id}">Ver qué lleva</button></div>
       ${nuevas.length > 1 ? `<p class="tambien">También nueva: ${nuevas.slice(1).map(p => `<button type="button" data-ver="${p.id}">${esc(p.n)}</button>`).join(", ")}</p>` : ""}
     </div>`;
   $("#estrellas").innerHTML = `<p class="est-tit">Los platos estrella</p>` + est.map(p => `
-    <button type="button" class="estrella-c" data-ver="${p.id}">${fotoHTML(p, "(max-width:620px) 45vw, 240px")}<span class="tag-e">${p.sello === "Campeona" ? "🏆 Campeona" : "★ Estrella"}</span><b>${esc(p.n)}</b><span class="pr">${euro(p.p)}</span></button>`).join("");
+    <button type="button" class="estrella-c" data-ver="${p.id}">${fotoHTML(p, "(max-width:620px) 45vw, 240px")}${p.sello === "Campeona" ? `<span class="tag-e">Campeona</span>` : ""}<b>${esc(p.n)}</b><span class="pr">${euro(p.p)}</span></button>`).join("");
   $$("#novedades [data-ver]").forEach(b => b.onclick = () => abrirFicha(b.dataset.ver, lista));
   $$("#novedades [data-anadir-n]").forEach(b => b.onclick = () => anadir(b.dataset.anadirN, $("#novedad img")));
   const cs = NEGOCIO.carta.filter(p => p.cat === "Combos");
@@ -1864,10 +1794,6 @@ if (tv){
   $("#truckWa").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent("Hola, quería presupuesto del food truck de The Lion Burger para un evento")}`;
 }
 
-/* ------------------ cinta ------------------ */
-const frases = ["Ruge","Muerde","Repite","Brasa","Carne madurada","Pan brioche","Manada"];
-$("#cinta").innerHTML = [...frases,...frases].map(f => `<span>${f}</span>`).join("");
-
 // Se pinta cuando ya está cargado todo el script (usa el horario y las reservas, definidos más abajo)
 queueMicrotask(() => {
   pintarDestacados();
@@ -1887,9 +1813,9 @@ const slugCat = c => "c-" + c.toLowerCase();
 const norm = s => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 function sellosDe(p){
   const s = [];
-  if (p.sello === "Campeona") s.push(`<span class="sello campeona">🏆 Campeona</span>`);
-  if (p.nueva) s.push(`<span class="sello nuevo">✦ Nuevo</span>`);
-  if (p.top && p.cat !== "Combos" && p.sello !== "Campeona") s.push(`<span class="sello estrella">★ Estrella</span>`);
+  if (p.sello === "Campeona") s.push(`<span class="sello campeona">Campeona</span>`);
+  if (p.nueva) s.push(`<span class="sello nuevo">Nueva</span>`);
+  if (p.top && p.cat !== "Combos" && p.sello !== "Campeona") s.push(`<span class="sello estrella">Estrella</span>`);
   if (p.cat === "Combos") s.push(`<span class="sello combo">Ahorras ${euro(ahorroDe(p))}</span>`);
   return s.length ? `<span class="sellos">${s.join("")}</span>` : "";
 }
@@ -1911,7 +1837,7 @@ const tarjeta = (p, i) => `
 function pintarCarta(){
   const l = typeof localSel !== "undefined" && localSel && NEGOCIO.locales.find(x => x.id === localSel);
   $("#tCarta").textContent = l ? `La carta de ${l.nombre}` : "La carta";
-  $("#kCarta").textContent = l ? `Carta · ${l.ciudad}` : "La carta";
+  $("#kCarta").textContent = l ? l.ciudad : "";
   $$("#filtros .filtro").forEach(b => b.setAttribute("aria-pressed", filtros.has(b.dataset.f)));
   const q = norm(textoBusca);
   const pasa = p => [...filtros].every(f => f === "fav" ? favs.has(p.id) : p.t.includes(f)) && (!q || norm(p.n + " " + p.d + " " + p.t.map(t => etqTxt[t]).join(" ")).includes(q));
@@ -2026,7 +1952,8 @@ const PILA = { pxAlto: 192.25, base: 330.7, ancho: 600,
   alto: { pan:.32, panArriba:.68, panNegro:.68, carne:.28, doble:.56, veg:.28, queso:.035, provolone:.035, cabra:.035, lechuga:.08, tomate:.085,
           bacon:.09, salsa:.035, cebolla:.05, pepinillo:.045, huevo:.09, caram:.07, crispy:.09, setas:.12, aguacate:.08, jalapeno:.06 } };
 let pila3d = false;
-(function(){ const t = new Image(); t.onload = () => { pila3d = true; $(".lienzo").classList.add("con-3d"); capasPrev = []; pintarTaller(); }; t.src = "img/taller/pan.webp"; })();
+// las capas en 3D pesan: se piden la primera vez que se ve el taller, no al entrar en la web
+new IntersectionObserver((v, o) => { if (!v.some(e => e.isIntersecting)) return; o.disconnect(); const t = new Image(); t.onload = () => { pila3d = true; $(".lienzo").classList.add("con-3d"); capasPrev = []; pintarTaller(); }; t.src = "img/taller/pan.webp"; }).observe($("#taller"));
 function pintarPila(c, nuevas){
   if (!pila3d) return;
   const caja = $("#pila"), w = caja.clientWidth || 400, f = w / PILA.ancho;
@@ -2082,7 +2009,7 @@ function anadir(id, origen, n = 1){
 function pintarPedido(){
   const ids = Object.keys(pedido).filter(id => pedido[id]>0 && prodPor(id));
   const n = ids.reduce((s,id)=>s+pedido[id],0);
-  const c = $("#contador"); if (c.textContent != n){ c.textContent=n; c.classList.remove("salta"); void c.offsetWidth; c.classList.add("salta"); }
+  const c = $("#contador"); if (c.textContent != n){ c.textContent=n; c.classList.remove("salta"); void c.offsetWidth; c.classList.add("salta"); const esc0 = $(".logo .escudo"); esc0.classList.remove("ruge"); void esc0.offsetWidth; esc0.classList.add("ruge"); }
   const total = ids.reduce((s,id)=>s+prodPor(id).p*pedido[id],0);
   if (!ids.length){
     $("#lineas").innerHTML = `<div class="vacio-c"><img class="vacio-3d" src="img/3d-ico-burger-500.webp" alt="" width="170" height="170"><p><b>Tu pedido está vacío.</b><br>Añade platos desde la carta y los recoges en tu local.</p><a class="btn negro" href="#carta" id="irCarta" style="margin-top:14px">Ver la carta</a></div>`;
@@ -2238,7 +2165,7 @@ function pintarLocales(){
     <article class="loc" data-sel="${l.id===localMapa}" data-id="${l.id}">
       <div class="loc-cab"><h3>${l.nombre}</h3><span class="est ${ab?"":"cerrado"}"><i></i>${ab ? `Abierto · hasta las ${fin}` : "Cerrado"}</span></div>
       <span class="dir">${l.dir}${l.confirmado === false ? `<span class="porconf" title="Dato de ejemplo: falta confirmarlo con el restaurante">Dirección por confirmar</span>` : ""}</span>
-      <span class="mini">${l.nota?`<span class="estrella">★ ${l.nota}</span>`:""}${l.extras.map(x=>`<span>✓ ${x}</span>`).join("")}</span>
+      <span class="mini">${l.nota?`<span class="estrella">${l.nota}</span>`:""}${l.extras.map(x=>`<span>${x}</span>`).join("")}</span>
       <div class="hoy-h">${ab ? `Hoy: <b>${tramosTxt(hoy)}</b>` : prox ? `Abre <b>${prox}</b>` : ""}</div>
       <details class="semana" ${abiertos.has(l.id)?"open":""}><summary>Horario de la semana</summary><table>${[1,2,3,4,5,6,0].map(d => `<tr class="${d===hoy?"hoy":""}"><td>${DIAS[d]}${d===hoy?" (hoy)":""}</td><td>${tramosTxt(d)}</td></tr>`).join("")}</table></details>
       <div class="loc-acc"><button type="button" class="btn negro" data-res-loc="${l.id}">Reservar aquí</button><button type="button" class="btn borde" data-ped-loc="${l.id}">Pedir aquí</button><a class="enl" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Cómo llegar</a><a class="enl" href="tel:+34${l.tel.replace(/\s/g,"")}">Llamar</a></div>
@@ -2425,7 +2352,7 @@ function billete({ cod, l, nombre, msg, invita }){
   const barras = Array.from({length:34},(_,i)=>`<i style="--w:${1+hash(cod+i)%4}px"></i>`).join("");
   $("#pasoFin").innerHTML = `
     <div class="billete">
-      <div class="arriba"><span class="kicker" style="margin-bottom:4px">Reserva confirmada</span><h3>¡Te esperamos, ${esc(nombre.split(" ")[0])}!</h3>
+      <div class="arriba"><span class="donde">Reserva confirmada</span><h3>¡Te esperamos, ${esc(nombre.split(" ")[0])}!</h3>
         <dl><dt>Local</dt><dd>${l.nombre} · ${l.dir}</dd><dt>Cuándo</dt><dd>${fmtF(R.fecha)}, ${R.hora}</dd><dt>Mesa</dt><dd>${R.personas} ${R.personas===1?"persona":"personas"} · ${R.zona}</dd>${R.ocasion?`<dt>Ocasión</dt><dd>${R.ocasion} 🎂</dd>`:""}</dl></div>
       <div class="abajo"><div class="cod"><small>Código de reserva</small>${cod}</div><div class="barras" aria-hidden="true">${barras}</div></div>
     </div>
@@ -2601,7 +2528,7 @@ $("#cerrarChat").onclick = cerrarChat;
 
 /* ------------------ cookies ------------------ */
 const ck = $("#cookies");
-if (lee("cookies",null)===null) setTimeout(()=>ck.classList.add("ver"), 1200);
+// el mapa es lo único que necesita permiso: se pregunta en su propio cuadro («Ver el mapa») o desde el pie, no al entrar
 $("#ckSi").onclick = () => { guarda("cookies","si"); mapaOk=true; ck.classList.remove("ver"); pintarLocales(); };
 $("#ckNo").onclick = () => { guarda("cookies","no"); ck.classList.remove("ver"); };
 $("#pieCookies").onclick = e => { e.preventDefault(); ck.classList.add("ver"); };
@@ -2609,5 +2536,6 @@ $("#pieCookies").onclick = e => { e.preventDefault(); ck.classList.add("ver"); }
 pintarPedido();
 $("#anio").textContent = new Date().getFullYear();
 </script>
+<script src="melena.js"></script>
 </body>
 </html>
