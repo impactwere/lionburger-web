@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AdpvOOngAE4FdG3ZmtsEhXeAV0+bzEMGIgJERpwsqFY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EsyKpztuZruwcfFuGQFZG3O+XiPSp20C6SGoxxKq6UA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://lionburger-bot.onrender.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lion Burger | Hamburguesas a la brasa · Elige tu local, mira su carta y reserva</title>
@@ -2119,9 +2119,11 @@ async function enviarPedidoBot(ids, nom){
     if (e.horas){ horasBot = e.horas; }
   }
 }
+// la hora de aquí, aunque el móvil del visitante esté en otro huso (Canarias, de viaje…)
+function enMadrid(){ return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid', hourCycle: 'h23' })); }
 function horasRecogida(){
-  const ahora = new Date(), hs = [], t = NEGOCIO.horario[ahora.getDay()] || [];
-  t.filter(Boolean).forEach(([a,b]) => { for (let m=aMin(a)+30; m<=aMin(b)-15; m+=15){ const d = new Date(); d.setHours(0,m,0,0); if (d - ahora > 20*60000) hs.push(hhmm(m)); } });
+  const ahora = enMadrid(), hs = [], t = NEGOCIO.horario[ahora.getDay()] || [];
+  t.filter(Boolean).forEach(([a,b]) => { for (let m=aMin(a)+30; m<=aMin(b)-15; m+=15){ const d = enMadrid(); d.setHours(0,m,0,0); if (d - ahora > 20*60000) hs.push(hhmm(m)); } });
   return hs;
 }
 const velo = $("#velo"), cajon = $("#cajon");
@@ -2134,12 +2136,12 @@ document.addEventListener("keydown", e => { if (e.key==="Escape"){ cerrarPedido(
 const aMin = h => { const [a,b] = h.split(":").map(Number); return (a<6?a+24:a)*60+b; };
 const hhmm = m => `${String(Math.floor(m/60)%24).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
 function abiertoAhora(){
-  const d = new Date(), madr = d.getHours()<6;
+  const d = enMadrid(), madr = d.getHours()<6;
   const min = d.getHours()*60+d.getMinutes()+(madr?1440:0), dia = madr ? (d.getDay()+6)%7 : d.getDay();
   return (NEGOCIO.horario[dia]||[]).some(t => t && min>=aMin(t[0]) && min<aMin(t[1]));
 }
 function proximaApertura(){
-  const d = new Date(), min = d.getHours()*60+d.getMinutes();
+  const d = enMadrid(), min = d.getHours()*60+d.getMinutes();
   for (let k=0;k<7;k++){
     const dia = (d.getDay()+k)%7;
     for (const t of (NEGOCIO.horario[dia]||[])) if (t && (k>0 || aMin(t[0])>min)) return (k===0?"hoy":k===1?"mañana":["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"][dia]) + " a las " + t[0];
@@ -2147,19 +2149,19 @@ function proximaApertura(){
   return "";
 }
 const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-$("#horario").innerHTML = [1,2,3,4,5,6,0].map(d => { const [c,n] = NEGOCIO.horario[d]; return `<tr class="${d===new Date().getDay()?"hoy":""}"><td>${DIAS[d]}${d===new Date().getDay()?" (hoy)":""}</td><td>${[c,n].filter(Boolean).map(t=>t.join("–")).join(" y ") || "Cerrado"}</td></tr>`; }).join("");
+$("#horario").innerHTML = [1,2,3,4,5,6,0].map(d => { const [c,n] = NEGOCIO.horario[d]; return `<tr class="${d===enMadrid().getDay()?"hoy":""}"><td>${DIAS[d]}${d===enMadrid().getDay()?" (hoy)":""}</td><td>${[c,n].filter(Boolean).map(t=>t.join("–")).join(" y ") || "Cerrado"}</td></tr>`; }).join("");
 
 /* ------------------ locales y mapa ------------------ */
 let localMapa = NEGOCIO.locales[0].id, mapaOk = lee("cookies",null)==="si";
 function finTramoAhora(){
-  const d = new Date(), madr = d.getHours() < 6;
+  const d = enMadrid(), madr = d.getHours() < 6;
   const min = d.getHours()*60 + d.getMinutes() + (madr ? 1440 : 0), dia = madr ? (d.getDay()+6)%7 : d.getDay();
   const t = (NEGOCIO.horario[dia] || []).find(t => t && min >= aMin(t[0]) && min < aMin(t[1]));
   return t ? t[1] : "";
 }
 const tramosTxt = d => (NEGOCIO.horario[d] || []).filter(Boolean).map(t => t.join("–")).join(" y ") || "Cerrado";
 function pintarLocales(){
-  const ab = abiertoAhora(), prox = proximaApertura(), fin = finTramoAhora(), hoy = new Date().getDay();
+  const ab = abiertoAhora(), prox = proximaApertura(), fin = finTramoAhora(), hoy = enMadrid().getDay();
   const abiertos = new Set($$(".loc .semana[open]").map(d => d.closest(".loc").dataset.id));
   $("#listaLoc").innerHTML = NEGOCIO.locales.map(l => { const q = encodeURIComponent("The Lion Burger " + l.dir.replace(" · "," ")); return `
     <article class="loc" data-sel="${l.id===localMapa}" data-id="${l.id}">
@@ -2269,7 +2271,7 @@ function pintarHoras(){
   if (!R.fecha) return;
   if (enLinea){ $("#diaSel").textContent = `${fmtF(R.fecha)} · ${R.personas} ${R.personas===1?"persona":"personas"}`; pintarHorasBot(); return; }
   $("#diaSel").textContent = `${fmtF(R.fecha)} · ${R.personas} ${R.personas===1?"persona":"personas"}`;
-  const [c,n] = NEGOCIO.horario[R.fecha.getDay()], ahora = new Date();
+  const [c,n] = NEGOCIO.horario[R.fecha.getDay()], ahora = enMadrid();
   const pinta = (el,t) => {
     if (!t){ el.innerHTML = `<span style="font-size:14px;color:var(--suave)">Este día no abrimos en este turno.</span>`; return; }
     const hs = []; for (let m=aMin(t[0]); m<=aMin(t[1])-60; m+=30) hs.push(m);
